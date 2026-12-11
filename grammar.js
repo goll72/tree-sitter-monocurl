@@ -1,0 +1,688 @@
+/**
+ * @file Monocurl grammar for tree-sitter
+ * @author goll <joaog.bastos@protonmail.ch>
+ * @license MIT
+ */
+
+/// <reference types="tree-sitter-cli/dsl" />
+// @ts-check
+
+const IDENT = /[a-zA-Z_][a-zA-Z0-9_]*/;
+const DELIM = /(\n|;)+/;
+
+const PREC = {
+  POSTFIX: 10,
+  POWER: 9,
+  UNARY: 8,
+  MULTIPLICATIVE: 7,
+  ADDITIVE: 6,
+  COMPARISON: 5,
+  AND: 4,
+  OR: 3,
+  APPEND: 2,
+  ASSIGNMENT: 1
+};
+
+/**
+ * @param {RuleOrLiteral} rule
+ */
+const statement_list_rule = rule => seq(
+  rule,
+  repeat(seq(
+    DELIM,
+    rule
+  )),
+  repeat(DELIM)
+);
+
+/**
+ * @template {string} T
+ * @param {GrammarSymbols<T>} $
+ * @param {RuleOrLiteral} recursor
+ * @param {RuleOrLiteral} body
+ */ 
+const if_statement_rule = ($, recursor, body) => seq(
+  "if",
+  "(",
+  repeat("\n"),
+  field("condition", $.expression),
+  ")",
+  repeat("\n"),
+  field("consequence", seq(
+    "{",
+    repeat("\n"),
+    optional(body),
+    "}"
+  )),
+  optional(seq(
+    "else",
+    field("alternative", choice(
+      seq(
+        "{",
+        repeat("\n"),
+        optional(body),
+        "}"
+      ),
+      alias(recursor, $.if_statement)
+    ))
+  ))
+);
+
+/**
+ * @template {string} T
+ * @param {GrammarSymbols<T>} $
+ * @param {RuleOrLiteral} body
+ */ 
+const for_statement_rule = ($, body) => seq(
+  "for",
+  "(",
+  field("pattern", $.pattern),
+  "in",
+  field("iterable", $.expression),
+  ")",
+  repeat("\n"),
+  "{",
+  repeat("\n"),
+  optional(body),
+  "}"
+);
+
+/**
+ * @template {string} T
+ * @param {GrammarSymbols<T>} $
+ * @param {RuleOrLiteral} body
+ */ 
+const while_statement_rule = ($, body) => seq(
+  "while",
+  "(",
+  field("condition", $.expression),
+  ")",
+  repeat("\n"),
+  "{",
+  repeat("\n"),
+  optional(body),
+  "}"
+);
+    
+export default grammar({
+  name: "monocurl",
+
+  extras: $ => [
+    /[ \t\r]/,
+    $.comment
+  ],
+
+  word: $ => $.identifier,
+
+  rules: {
+    source_file: $ => seq(
+      optional($._import_statement_list),
+      optional($._toplevel_statement_list),
+      repeat($.slide_section)
+    ),
+
+    comment: _ => token(
+      choice(
+        seq("#", /[^\n]*/),
+        seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")
+      )
+    ),
+
+    import_statement: $ => seq(
+      "import",
+      field("module", seq(
+        $.identifier,
+        repeat(seq(
+          token.immediate("."),
+          alias(token.immediate(IDENT), $.identifier)
+        ))
+      ))
+    ),
+
+    _import_statement_list: $ => seq(
+      $.import_statement,
+      repeat(seq(DELIM, $.import_statement)),
+      optional(DELIM)
+    ),
+
+    identifier: _ => token(IDENT),
+
+    parameter: $ => seq(
+      optional(field("ref", "&")),
+      field("name", $.identifier)
+    ),
+
+    lambda: $ => seq(
+      "|",
+      repeat("\n"),
+      optional(seq(
+        $.parameter,
+        repeat(seq(
+          repeat("\n"),
+          ",",
+          repeat("\n"),
+          $.parameter
+        )),
+        repeat("\n"),
+      )),
+      "|",
+      repeat("\n"),
+      choice(
+        $.expression,
+        seq(
+          "{",
+          repeat("\n"),
+          optional($._block_bound_statement_list),
+          "}"
+        )
+      )
+    ),
+    
+    operator: $ => seq("operator", $.lambda),
+
+    list: $ => prec(1, seq(
+      "[",
+      repeat("\n"),
+      optional(seq(
+        $.expression,
+        repeat(seq(
+          repeat("\n"),
+          ",",
+          repeat("\n"),
+          $.expression,
+        )),
+        repeat("\n")
+      )),
+      "]"
+    )),
+
+    entry: $ => seq(
+      field("key", $.expression),
+      repeat("\n"),
+      "->",
+      repeat("\n"),
+      field("value", $.expression),
+    ),
+    
+    map: $ => prec(0, seq(
+      "[",
+      repeat("\n"),
+      optional(seq(
+        $.entry,
+        repeat(seq(
+          repeat("\n"),
+          ",",
+          repeat("\n"),
+          $.entry,
+        )),
+        repeat("\n")
+      )),
+      "]"
+    )),
+
+    let_binding: $ => seq(
+      "let",
+      field("name", $.pattern),
+      "=",
+      field("value", $.expression)
+    ),
+
+    var_binding: $ => seq(
+      "var",
+      field("name", $.pattern),
+      "=",
+      field("value", $.expression)
+    ),
+
+    mesh_binding: $ => seq(
+      "mesh",
+      field("name", $.identifier),
+      "=",
+      field("value", $.expression),
+    ),
+
+    // Only valid in a top-level context (source_file or slide_section root)
+    param_binding: $ => seq(
+      "param",
+      field("name", $.identifier),
+      "=",
+      field("value", $.expression)
+    ),
+
+    int_literal: _ => /-?[0-9]+/,
+
+    float_literal: _ => seq(
+      field("value", /-?[0-9]+\.[0-9]+/),
+      optional(field("unit", token.immediate("dg")))
+    ),
+
+    direction_literal: _ => seq(
+      field("value", /-?[0-9]+\.[0-9]+/),
+      field("direction", token.immediate(/l|r|u|d|f|b/))
+    ),
+
+    string_literal: _ => seq(
+      '"',
+      field("content", optional(token.immediate(/([^%"\n]|%[n"%])+/))),
+      token.immediate('"')
+    ),
+
+    nil_literal: _ => "nil",
+
+    argument: $ => seq(
+      optional(seq(
+        field("label", $.identifier),
+        ":"
+      )),
+      field("value", $.expression)
+    ),
+
+    block: $ => seq(
+      "block",
+      "{",
+      repeat("\n"),
+      optional($._block_bound_statement_list),
+      "}"
+    ),
+
+    anim: $ => seq(
+      "anim",
+      "{",
+      repeat("\n"),
+      optional($._anim_bound_statement_list),
+      "}"
+    ),
+
+    expression: $ => $._assignment_expression,
+
+    _assignment_expression: $ => choice(
+      prec.right(PREC.ASSIGNMENT, alias(
+        seq(
+          field("left", $._append_expression),
+          field("operator", choice("=", ".=")),
+          field("right", $._assignment_expression)
+        ),
+        $.assignment
+      )),
+      $._append_expression
+    ),
+
+    _append_expression: $ => choice(
+      prec.left(PREC.APPEND, alias(
+        seq(
+          field("left", $._append_expression),
+          field("operator", ".."),
+          field("right", $._or_expression)
+        ),
+        $.binary
+      )),
+      $._or_expression
+    ),
+
+    _or_expression: $ => choice(
+      prec.left(PREC.OR, alias(
+        seq(
+          field("left", $._or_expression),
+          field("operator", "or"),
+          repeat("\n"),
+          field("right", $._and_expression)
+        ),
+        $.binary
+      )),
+      $._and_expression
+    ),
+
+    _and_expression: $ => choice(
+      prec.left(PREC.AND, alias(
+        seq(
+          field("left", $._and_expression),
+          field("operator", "and"),
+          repeat("\n"),
+          field("right", $._comparison_expression)
+        ),
+        $.binary
+      )),
+      $._comparison_expression
+    ),
+
+    _comparison_expression: $ => choice(
+      prec.left(PREC.COMPARISON, alias(
+        seq(
+          field("left", $._comparison_expression),
+          field(
+            "operator",
+            choice("==", "!=", "<", "<=", ">", ">=", "in")
+          ),
+          repeat("\n"),
+          field("right", $._additive_expression)
+        ),
+        $.binary
+      )),
+      $._additive_expression
+    ),
+
+    _additive_expression: $ => choice(
+      prec.left(PREC.ADDITIVE, alias(
+        seq(
+          field("left", $._additive_expression),
+          field("operator", choice("+", "-")),
+          repeat("\n"),
+          field("right", $._multiplicative_expression)
+        ),
+        $.binary
+      )),
+      $._multiplicative_expression
+    ),
+
+    _multiplicative_expression: $ => choice(
+      prec.left(PREC.MULTIPLICATIVE, alias(
+        seq(
+          field("left", $._multiplicative_expression),
+          field("operator", choice("*", "/", "//")),
+          field("right", $._unary_expression)
+        ),
+        $.binary
+      )),
+      $._unary_expression
+    ),
+
+    _unary_expression: $ => choice(
+      prec(PREC.UNARY, alias(
+        seq(
+          field("operator", choice("-", "not")),
+          field("argument", $._unary_expression)
+        ),
+        $.unary
+      )),
+      $._power_expression
+    ),
+
+    _power_expression: $ => choice(
+      prec.right(PREC.POWER, alias(
+        seq(
+          field("left", $._postfix_expression),
+          field("operator", "^"),
+          field("right", $._unary_expression)
+        ),
+        $.binary
+      )),
+      $._postfix_expression
+    ),
+
+    _postfix_expression: $ => choice(
+      $._primary_expression,
+      $.call,
+      $.operator_call,
+      $.subscript,
+      $.access
+    ),
+
+    call: $ => prec.left(PREC.POSTFIX, seq(
+      field("function", $._postfix_expression),
+      "(",
+      field(
+        "arguments",
+        optional(seq(
+          repeat("\n"),
+          $.argument,
+          repeat(seq(
+            ",",
+            repeat("\n"),
+            $.argument
+          ))
+        ))
+      ),
+      repeat("\n"),
+      ")"
+    )),
+
+    operator_call: $ => prec.right(PREC.POSTFIX, seq(
+      field("operator", $.identifier),
+      "{",
+      repeat("\n"),
+      field(
+        "arguments",
+        optional(seq(
+          $.argument,
+          repeat("\n"),
+          repeat(seq(
+            ",",
+            repeat("\n"),
+            $.argument
+          ))
+        ))
+      ),
+      // NOTE: Monocurl's parser doesn't accept a newline here
+      "}",
+      repeat("\n"),
+      field("target", $._postfix_expression)
+    )),
+
+    subscript: $ => prec.left(PREC.POSTFIX, seq(
+      field("value", $._postfix_expression),
+      "[",
+      repeat("\n"),
+      field("index", $.expression),
+      repeat("\n"),
+      "]"
+    )),
+
+    access: $ => prec.left(PREC.POSTFIX, seq(
+      field("value", $._postfix_expression),
+      ".",
+      field("attribute", $.identifier)
+    )),
+
+    reference: $ => seq(
+      "&",
+      field("name", $.identifier)
+    ),
+
+    stateful_reference: $ => seq(
+      "$",
+      field("name", $.identifier)
+    ),
+
+    _primary_expression: $ => choice(
+      $.identifier,
+      $.reference,
+      $.stateful_reference,
+
+      $.int_literal,
+      $.float_literal,
+      $.direction_literal,
+      $.string_literal,
+      $.nil_literal,
+
+      $.list,
+      $.map,
+
+      $.lambda,
+      $.operator,
+
+      $.block,
+      $.anim,
+
+      seq(
+        "(",
+        repeat("\n"),
+        $.expression,
+        repeat("\n"),
+        ")"
+      )
+    ),
+
+    _list_pattern: $ => seq(
+      "[",
+      repeat("\n"),
+      optional(
+        seq(
+          $.pattern,
+          repeat(seq(
+            repeat("\n"),
+            ",",
+            repeat("\n"),
+            $.pattern,
+          )),
+          repeat("\n")
+        ),
+      ),
+      "]"
+    ),
+
+    pattern: $ => choice(
+      $.identifier,
+      alias($._list_pattern, $.list)
+    ),
+
+    if_statement: $ => if_statement_rule($, $.if_statement, $._statement_list),
+    _block_bound_if_statement: $ => if_statement_rule($, $._block_bound_if_statement, $._block_bound_statement_list),
+    _loop_bound_if_statement: $ => if_statement_rule($, $._loop_bound_if_statement, $._loop_bound_statement_list),
+    _block_loop_bound_if_statement: $ => if_statement_rule($, $._block_loop_bound_if_statement, $._block_loop_bound_statement_list),
+    _anim_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_bound_statement_list),
+    _anim_loop_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_loop_bound_statement_list),
+    
+    for_statement: $ => for_statement_rule($, $._loop_bound_statement_list),
+    _block_bound_for_statement: $ => for_statement_rule($, $._block_loop_bound_statement_list),
+    _anim_bound_for_statement: $ => for_statement_rule($, $._anim_loop_bound_statement_list),
+    
+    while_statement: $ => while_statement_rule($, $._loop_bound_statement_list),
+    _block_bound_while_statement: $ => while_statement_rule($, $._block_loop_bound_statement_list),
+    _anim_bound_while_statement: $ => while_statement_rule($, $._anim_loop_bound_statement_list),
+          
+    print_statement: $ => seq(
+      "print",
+      field("value", $.expression)
+    ),
+
+    // Only valid inside a slide section or anim block
+    play_statement: $ => seq(
+      "play",
+      field("value", $.expression)
+    ),
+
+    // Only valid inside a lambda or a block
+    return_statement: $ => seq(
+      "return",
+      field("value", $.expression)
+    ),
+
+    // Only valid inside a lambda or a block
+    dot_statement: $ => seq(
+      ".",
+      field("value", $.expression)
+    ),
+
+    // Only valid inside a loop
+    break_statement: _ => "break",
+    continue_statement: _ => "continue",
+
+    _invariant_statement: $ => choice(
+      $.print_statement,
+
+      $.let_binding,
+      $.var_binding,
+      $.mesh_binding,
+
+      $.expression
+    ),
+
+    _statement: $ => choice(
+      $.if_statement,
+      $.for_statement,
+      $.while_statement,
+
+      $._invariant_statement
+    ),
+
+    _toplevel_statement: $ => choice(
+      $._statement,
+      $.param_binding
+    ),
+
+    _block_bound_statement: $ => choice(
+      alias($._block_bound_if_statement, $.if_statement),
+      alias($._block_bound_for_statement, $.for_statement),
+      alias($._block_bound_while_statement, $.while_statement),
+      
+      $.return_statement,
+      $.dot_statement,
+
+      $._invariant_statement
+    ),
+
+    _loop_bound_statement: $ => choice(
+      alias($._loop_bound_if_statement, $.if_statement),
+      $.for_statement,
+      $.while_statement,
+
+      $.break_statement,
+      $.continue_statement,
+
+      $._invariant_statement
+    ),
+
+    _block_loop_bound_statement: $ => choice(
+      alias($._block_loop_bound_if_statement, $.if_statement),
+      alias($._block_bound_for_statement, $.for_statement),
+      alias($._block_bound_while_statement, $.while_statement),
+      
+      $.return_statement,
+      $.dot_statement,
+
+      $.break_statement,
+      $.continue_statement,
+
+      $._invariant_statement
+    ),
+
+    _anim_bound_statement: $ => choice(
+      alias($._anim_bound_if_statement, $.if_statement),
+      alias($._anim_bound_for_statement, $.for_statement),
+      alias($._anim_bound_while_statement, $.while_statement),
+
+      $.play_statement,
+
+      $._invariant_statement
+    ),
+
+    _toplevel_anim_bound_statement: $ => choice(
+      $._anim_bound_statement,
+      $.param_binding,
+    ),
+
+    _anim_loop_bound_statement: $ => choice(
+      alias($._anim_loop_bound_if_statement, $.if_statement),
+      // These constructs allow loop-bound statements
+      // in their bodies already, so we don't have to
+      // duplicate the for_statement/while_statement
+      // rules for the anim + loop case.
+      alias($._anim_bound_for_statement, $.for_statement),
+      alias($._anim_bound_while_statement, $.while_statement),
+
+      $.play_statement,
+
+      $._invariant_statement
+    ),
+
+    _statement_list: $ => statement_list_rule($._statement),
+    _toplevel_statement_list: $ => statement_list_rule($._toplevel_statement),
+
+    _block_bound_statement_list: $ => statement_list_rule($._block_bound_statement),
+    _loop_bound_statement_list: $ => statement_list_rule($._loop_bound_statement),
+
+    _block_loop_bound_statement_list: $ => statement_list_rule($._block_loop_bound_statement),
+
+    _anim_bound_statement_list: $ => statement_list_rule($._anim_bound_statement),
+    _toplevel_anim_bound_statement_list: $ => statement_list_rule($._toplevel_anim_bound_statement),
+    
+    _anim_loop_bound_statement_list: $ => statement_list_rule($._anim_loop_bound_statement),
+
+    slide_section: $ => seq(
+      "slide",
+      field("name", $.string_literal),
+      repeat("\n"),
+      field("body", $._toplevel_anim_bound_statement_list),
+    ),
+  }
+});
