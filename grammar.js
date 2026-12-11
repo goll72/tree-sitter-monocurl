@@ -8,7 +8,7 @@
 // @ts-check
 
 const IDENT = /[a-zA-Z_][a-zA-Z0-9_]*/;
-const DELIM = /(\n|;)+/;
+const DELIM = /\n|;/;
 
 const PREC = {
   POSTFIX: 10,
@@ -29,7 +29,7 @@ const PREC = {
 const statement_list_rule = rule => seq(
   rule,
   repeat(seq(
-    DELIM,
+    repeat1(DELIM),
     rule
   )),
   repeat(DELIM)
@@ -122,6 +122,7 @@ export default grammar({
 
   rules: {
     source_file: $ => seq(
+      repeat(DELIM),
       optional($._import_statement_list),
       optional($._toplevel_statement_list),
       repeat($.slide_section)
@@ -145,11 +146,7 @@ export default grammar({
       ))
     ),
 
-    _import_statement_list: $ => seq(
-      $.import_statement,
-      repeat(seq(DELIM, $.import_statement)),
-      optional(DELIM)
-    ),
+    _import_statement_list: $ => statement_list_rule($.import_statement),
 
     identifier: _ => token(IDENT),
 
@@ -456,6 +453,7 @@ export default grammar({
           repeat("\n"),
           $._call_argument,
           repeat(seq(
+            repeat("\n"),
             ",",
             repeat("\n"),
             $._call_argument
