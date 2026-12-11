@@ -112,6 +112,12 @@ export default grammar({
     $.comment
   ],
 
+  conflicts: $ => [
+    [$.call],
+    [$._decl_argument],
+    [$._decimal, $._integer]
+  ],
+
   word: $ => $.identifier,
 
   rules: {
@@ -147,27 +153,31 @@ export default grammar({
 
     identifier: _ => token(IDENT),
 
-    parameter: $ => seq(
-      optional(field("ref", "&")),
-      field("name", $.identifier),
-      optional(seq(
+    _decl_argument: $ => alias(
+      seq(
+        optional(field("ref", "&")),
+        field("name", $.identifier),
         repeat("\n"),
-        "=",
-        repeat("\n"),
-        field("default", $.expression)
-      ))
+        optional(seq(
+          "=",
+          repeat("\n"),
+          field("default", $.expression),
+          repeat("\n")
+        ))
+      ),
+      $.argument
     ),
 
     lambda: $ => seq(
       "|",
       repeat("\n"),
       optional(seq(
-        $.parameter,
+        $._decl_argument,
         repeat(seq(
           repeat("\n"),
           ",",
           repeat("\n"),
-          $.parameter
+          $._decl_argument
         )),
         repeat("\n"),
       )),
@@ -255,16 +265,24 @@ export default grammar({
       field("value", $.expression)
     ),
 
-    int_literal: _ => /-?[0-9]+/,
-
-    float_literal: _ => seq(
-      field("value", /-?[0-9]+\.[0-9]+/),
-      optional(field("unit", token.immediate("dg")))
+    _integer: _ => /-?[0-9]+/,
+    _decimal: _ => choice(
+      /-?[0-9]+\.[0-9]+/,
+      /-?[0-9]+/
     ),
 
-    direction_literal: _ => seq(
-      field("value", /-?[0-9]+\.[0-9]+/),
-      field("direction", token.immediate(/l|r|u|d|f|b/))
+    _direction: $ => alias(token.immediate(/l|r|u|d|f|b/), $.direction),_unit: $ => alias(token.immediate("dg"), $.name),
+    
+    int_literal: $ => $._integer,
+
+    float_literal: $ => prec(1, seq(
+      field("value", alias($._decimal, $.number)),
+      optional(field("unit", $._unit))
+    )),
+
+    direction_literal: $ => seq(
+      field("magnitude", alias($._decimal, $.number)),
+      field("direction", $._direction)
     ),
 
     string_literal: _ => seq(
@@ -274,14 +292,6 @@ export default grammar({
     ),
 
     nil_literal: _ => "nil",
-
-    argument: $ => seq(
-      optional(seq(
-        field("label", $.identifier),
-        ":"
-      )),
-      field("value", $.expression)
-    ),
 
     block: $ => seq(
       "block",
@@ -423,18 +433,32 @@ export default grammar({
       $.access
     ),
 
+    _call_argument: $ => alias(
+      seq(
+        optional(seq(
+          field("label", $.identifier),
+          ":"
+        )),
+        field("value", $.expression)
+      ),
+      $.argument
+    ),
+
+    native_marker: _ => "__monocurl__native__",
+
     call: $ => prec.left(PREC.POSTFIX, seq(
+      optional($.native_marker),
       field("function", $._postfix_expression),
       "(",
       field(
         "arguments",
         optional(seq(
           repeat("\n"),
-          $.argument,
+          $._call_argument,
           repeat(seq(
             ",",
             repeat("\n"),
-            $.argument
+            $._call_argument
           ))
         ))
       ),
@@ -449,12 +473,12 @@ export default grammar({
       field(
         "arguments",
         optional(seq(
-          $.argument,
+          $._call_argument,
           repeat("\n"),
           repeat(seq(
             ",",
             repeat("\n"),
-            $.argument
+            $._call_argument
           ))
         ))
       ),
