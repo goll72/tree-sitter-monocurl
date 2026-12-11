@@ -149,7 +149,13 @@ export default grammar({
 
     parameter: $ => seq(
       optional(field("ref", "&")),
-      field("name", $.identifier)
+      field("name", $.identifier),
+      optional(seq(
+        repeat("\n"),
+        "=",
+        repeat("\n"),
+        field("default", $.expression)
+      ))
     ),
 
     lambda: $ => seq(
