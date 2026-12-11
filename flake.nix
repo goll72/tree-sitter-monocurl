@@ -48,6 +48,7 @@
             pkgs.typescript-language-server
           ];
 
+          # Used to install the type definition files to typecheck grammar.js
           shellHook = ''
             npm install
           '';
