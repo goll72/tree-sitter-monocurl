@@ -81,10 +81,12 @@ const for_statement_rule = ($, body) => seq(
   field("iterable", $.expression),
   ")",
   repeat("\n"),
-  "{",
-  repeat("\n"),
-  optional(body),
-  "}"
+  field("body", seq(
+    "{",
+    repeat("\n"),
+    optional(body),
+    "}"
+  ))
 );
 
 /**
@@ -98,10 +100,12 @@ const while_statement_rule = ($, body) => seq(
   field("condition", $.expression),
   ")",
   repeat("\n"),
-  "{",
-  repeat("\n"),
-  optional(body),
-  "}"
+  field("body", seq(
+    "{",
+    repeat("\n"),
+    optional(body),
+    "}"
+  ))
 );
     
 export default grammar({
@@ -166,21 +170,23 @@ export default grammar({
     ),
 
     lambda: $ => seq(
-      "|",
-      repeat("\n"),
-      optional(seq(
-        $._decl_argument,
-        repeat(seq(
-          repeat("\n"),
-          ",",
-          repeat("\n"),
-          $._decl_argument
-        )),
+      field("arguments", seq(
+        "|",
         repeat("\n"),
+        optional(seq(
+          $._decl_argument,
+          repeat(seq(
+            repeat("\n"),
+            ",",
+            repeat("\n"),
+            $._decl_argument
+          )),
+          repeat("\n"),
+        )),
+        "|"
       )),
-      "|",
       repeat("\n"),
-      choice(
+      field("body", choice(
         $.expression,
         seq(
           "{",
@@ -188,7 +194,7 @@ export default grammar({
           optional($._block_bound_statement_list),
           "}"
         )
-      )
+      ))
     ),
     
     operator: $ => seq("operator", $.lambda),
@@ -262,13 +268,14 @@ export default grammar({
       field("value", $.expression)
     ),
 
-    _integer: _ => /-?[0-9]+/,
-    _decimal: _ => choice(
+    _integer: _ => prec.dynamic(1, /-?[0-9]+/),
+    _decimal: _ => prec.dynamic(0, choice(
       /-?[0-9]+\.[0-9]+/,
       /-?[0-9]+/
-    ),
+    )),
 
-    _direction: $ => alias(token.immediate(/l|r|u|d|f|b/), $.direction),_unit: $ => alias(token.immediate("dg"), $.name),
+    _direction: $ => alias(token.immediate(/l|r|u|d|f|b/), $.direction),
+    _unit: $ => alias(token.immediate("dg"), $.unit),
     
     int_literal: $ => $._integer,
 
@@ -292,18 +299,22 @@ export default grammar({
 
     block: $ => seq(
       "block",
-      "{",
-      repeat("\n"),
-      optional($._block_bound_statement_list),
-      "}"
+      field("body", seq(
+        "{",
+        repeat("\n"),
+        optional($._block_bound_statement_list),
+        "}"
+      ))
     ),
 
     anim: $ => seq(
       "anim",
-      "{",
-      repeat("\n"),
-      optional($._anim_bound_statement_list),
-      "}"
+      field("body", seq(
+        "{",
+        repeat("\n"),
+        optional($._anim_bound_statement_list),
+        "}"
+      ))
     ),
 
     expression: $ => $._assignment_expression,
