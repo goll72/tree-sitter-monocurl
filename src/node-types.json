@@ -118,52 +118,8 @@
         "required": true,
         "types": [
           {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "expression",
+            "type": "statement_group",
             "named": true
-          },
-          {
-            "type": "for_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "let_binding",
-            "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "play_statement",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
           }
         ]
       }
@@ -202,15 +158,23 @@
         "required": false,
         "types": [
           {
-            "type": "assignment",
+            "type": "append_op",
             "named": true
           },
           {
-            "type": "binary",
+            "type": "arithmetic_op",
             "named": true
           },
           {
-            "type": "unary",
+            "type": "assignment_op",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "logical_op",
             "named": true
           }
         ]
@@ -354,15 +318,23 @@
         "required": false,
         "types": [
           {
-            "type": "assignment",
+            "type": "append_op",
             "named": true
           },
           {
-            "type": "binary",
+            "type": "arithmetic_op",
             "named": true
           },
           {
-            "type": "unary",
+            "type": "assignment_op",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "logical_op",
             "named": true
           }
         ]
@@ -502,11 +474,19 @@
         "required": false,
         "types": [
           {
-            "type": "binary",
+            "type": "append_op",
             "named": true
           },
           {
-            "type": "unary",
+            "type": "arithmetic_op",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "logical_op",
             "named": true
           }
         ]
@@ -618,56 +598,8 @@
         "required": true,
         "types": [
           {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "dot_statement",
+            "type": "statement_group",
             "named": true
-          },
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "for_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "let_binding",
-            "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
           }
         ]
       }
@@ -864,32 +796,6 @@
     }
   },
   {
-    "type": "entry",
-    "named": true,
-    "fields": {
-      "key": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "expression",
     "named": true,
     "fields": {
@@ -922,15 +828,23 @@
         "required": false,
         "types": [
           {
-            "type": "assignment",
+            "type": "append_op",
             "named": true
           },
           {
-            "type": "binary",
+            "type": "arithmetic_op",
             "named": true
           },
           {
-            "type": "unary",
+            "type": "assignment_op",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "logical_op",
             "named": true
           }
         ]
@@ -1076,68 +990,8 @@
         "required": true,
         "types": [
           {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "break_statement",
+            "type": "statement_group",
             "named": true
-          },
-          {
-            "type": "continue_statement",
-            "named": true
-          },
-          {
-            "type": "dot_statement",
-            "named": true
-          },
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "for_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "let_binding",
-            "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "play_statement",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
           }
         ]
       },
@@ -1172,68 +1026,12 @@
         "required": false,
         "types": [
           {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "break_statement",
-            "named": true
-          },
-          {
-            "type": "continue_statement",
-            "named": true
-          },
-          {
-            "type": "dot_statement",
-            "named": true
-          },
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "for_statement",
-            "named": true
-          },
-          {
             "type": "if_statement",
             "named": true
           },
           {
-            "type": "let_binding",
+            "type": "statement_group",
             "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "play_statement",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
           }
         ]
       },
@@ -1252,68 +1050,8 @@
         "required": true,
         "types": [
           {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "break_statement",
+            "type": "statement_group",
             "named": true
-          },
-          {
-            "type": "continue_statement",
-            "named": true
-          },
-          {
-            "type": "dot_statement",
-            "named": true
-          },
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "for_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "let_binding",
-            "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "play_statement",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
           }
         ]
       }
@@ -1375,56 +1113,12 @@
         "required": true,
         "types": [
           {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "dot_statement",
-            "named": true
-          },
-          {
             "type": "expression",
             "named": true
           },
           {
-            "type": "for_statement",
+            "type": "statement_group",
             "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "let_binding",
-            "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
           }
         ]
       },
@@ -1497,7 +1191,18 @@
         {
           "type": "expression",
           "named": true
-        },
+        }
+      ]
+    }
+  },
+  {
+    "type": "list_pattern",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
         {
           "type": "pattern",
           "named": true
@@ -1514,10 +1219,36 @@
       "required": false,
       "types": [
         {
-          "type": "entry",
+          "type": "map_entry",
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "map_entry",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1753,7 +1484,7 @@
           "named": true
         },
         {
-          "type": "list",
+          "type": "list_pattern",
           "named": true
         }
       ]
@@ -1958,6 +1689,69 @@
     }
   },
   {
+    "type": "statement_group",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "break_statement",
+          "named": true
+        },
+        {
+          "type": "continue_statement",
+          "named": true
+        },
+        {
+          "type": "dot_statement",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "for_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "let_binding",
+          "named": true
+        },
+        {
+          "type": "mesh_binding",
+          "named": true
+        },
+        {
+          "type": "play_statement",
+          "named": true
+        },
+        {
+          "type": "print_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "var_binding",
+          "named": true
+        },
+        {
+          "type": "while_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "string_literal",
     "named": true,
     "fields": {
@@ -1966,7 +1760,7 @@
         "required": false,
         "types": [
           {
-            "type": "content",
+            "type": "string_content",
             "named": true
           }
         ]
@@ -2112,11 +1906,11 @@
         "required": false,
         "types": [
           {
-            "type": "binary",
+            "type": "arithmetic_op",
             "named": true
           },
           {
-            "type": "unary",
+            "type": "logical_op",
             "named": true
           }
         ]
@@ -2250,68 +2044,8 @@
         "required": true,
         "types": [
           {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "break_statement",
+            "type": "statement_group",
             "named": true
-          },
-          {
-            "type": "continue_statement",
-            "named": true
-          },
-          {
-            "type": "dot_statement",
-            "named": true
-          },
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "for_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "let_binding",
-            "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "play_statement",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
           }
         ]
       },
@@ -2380,6 +2114,18 @@
     "named": false
   },
   {
+    "type": "append_op",
+    "named": true
+  },
+  {
+    "type": "arithmetic_op",
+    "named": true
+  },
+  {
+    "type": "assignment_op",
+    "named": true
+  },
+  {
     "type": "block",
     "named": false
   },
@@ -2393,7 +2139,7 @@
     "extra": true
   },
   {
-    "type": "content",
+    "type": "comparison_op",
     "named": true
   },
   {
@@ -2433,6 +2179,10 @@
     "named": false
   },
   {
+    "type": "logical_op",
+    "named": true
+  },
+  {
     "type": "mesh",
     "named": false
   },
@@ -2467,6 +2217,10 @@
   {
     "type": "slide",
     "named": false
+  },
+  {
+    "type": "string_content",
+    "named": true
   },
   {
     "type": "unit",

@@ -38,6 +38,21 @@ const statement_list_rule = rule => seq(
 /**
  * @template {string} T
  * @param {GrammarSymbols<T>} $
+ * @param {RuleOrLiteral} body
+ */
+const statement_group_rule = ($, body) => alias(
+  seq(
+    "{",
+    repeat("\n"),
+    optional(body),
+    "}"
+  ),
+  $.statement_group
+);
+
+/**
+ * @template {string} T
+ * @param {GrammarSymbols<T>} $
  * @param {RuleOrLiteral} recursor
  * @param {RuleOrLiteral} body
  */ 
@@ -48,21 +63,11 @@ const if_statement_rule = ($, recursor, body) => seq(
   field("condition", $.expression),
   ")",
   repeat("\n"),
-  field("consequence", seq(
-    "{",
-    repeat("\n"),
-    optional(body),
-    "}"
-  )),
+  field("consequence", statement_group_rule($, body)),
   optional(seq(
     "else",
     field("alternative", choice(
-      seq(
-        "{",
-        repeat("\n"),
-        optional(body),
-        "}"
-      ),
+      statement_group_rule($, body),
       alias(recursor, $.if_statement)
     ))
   ))
@@ -81,12 +86,7 @@ const for_statement_rule = ($, body) => seq(
   field("iterable", $.expression),
   ")",
   repeat("\n"),
-  field("body", seq(
-    "{",
-    repeat("\n"),
-    optional(body),
-    "}"
-  ))
+  field("body", statement_group_rule($, body))
 );
 
 /**
@@ -100,12 +100,7 @@ const while_statement_rule = ($, body) => seq(
   field("condition", $.expression),
   ")",
   repeat("\n"),
-  field("body", seq(
-    "{",
-    repeat("\n"),
-    optional(body),
-    "}"
-  ))
+  field("body", statement_group_rule($, body))
 );
     
 export default grammar({
@@ -188,12 +183,7 @@ export default grammar({
       repeat("\n"),
       field("body", choice(
         $.expression,
-        seq(
-          "{",
-          repeat("\n"),
-          optional($._block_bound_statement_list),
-          "}"
-        )
+        statement_group_rule($, $._block_bound_statement_list),
       ))
     ),
     
@@ -215,7 +205,7 @@ export default grammar({
       "]"
     )),
 
-    entry: $ => seq(
+    map_entry: $ => seq(
       field("key", $.expression),
       repeat("\n"),
       "->",
@@ -227,12 +217,12 @@ export default grammar({
       "[",
       repeat("\n"),
       optional(seq(
-        $.entry,
+        $.map_entry,
         repeat(seq(
           repeat("\n"),
           ",",
           repeat("\n"),
-          $.entry,
+          $.map_entry,
         )),
         repeat("\n")
       )),
@@ -294,11 +284,9 @@ export default grammar({
 
     string_literal: $ => seq(
       '"',
-      field("content", optional(
-        alias(
-          token.immediate(/([^%"\n]|%[n"%])+/),
-          $.content
-        )
+      field("content", alias(
+        optional(token.immediate(/([^%"\n]|%[n"%])+/)),
+        $.string_content
       )),
       token.immediate('"')
     ),
@@ -307,22 +295,12 @@ export default grammar({
 
     block: $ => seq(
       "block",
-      field("body", seq(
-        "{",
-        repeat("\n"),
-        optional($._block_bound_statement_list),
-        "}"
-      ))
+      field("body", statement_group_rule($, $._block_bound_statement_list))
     ),
 
     anim: $ => seq(
       "anim",
-      field("body", seq(
-        "{",
-        repeat("\n"),
-        optional($._anim_bound_statement_list),
-        "}"
-      ))
+      field("body", statement_group_rule($, $._anim_bound_statement_list)),
     ),
 
     expression: $ => $._assignment_expression,
@@ -331,7 +309,7 @@ export default grammar({
       prec.right(PREC.ASSIGNMENT, alias(
         seq(
           field("left", $._append_expression),
-          field("operator", choice("=", ".=")),
+          field("operator", alias(choice("=", ".="), $.assignment_op)),
           repeat("\n"),
           field("right", $._assignment_expression)
         ),
@@ -344,7 +322,7 @@ export default grammar({
       prec.left(PREC.APPEND, alias(
         seq(
           field("left", $._append_expression),
-          field("operator", ".."),
+          field("operator", alias("..", $.append_op)),
           field("right", $._or_expression)
         ),
         $.binary
@@ -356,7 +334,7 @@ export default grammar({
       prec.left(PREC.OR, alias(
         seq(
           field("left", $._or_expression),
-          field("operator", "or"),
+          field("operator", alias("or", $.logical_op)),
           repeat("\n"),
           field("right", $._and_expression)
         ),
@@ -369,7 +347,7 @@ export default grammar({
       prec.left(PREC.AND, alias(
         seq(
           field("left", $._and_expression),
-          field("operator", "and"),
+          field("operator", alias("and", $.logical_op)),
           repeat("\n"),
           field("right", $._comparison_expression)
         ),
@@ -384,7 +362,10 @@ export default grammar({
           field("left", $._comparison_expression),
           field(
             "operator",
-            choice("==", "!=", "<", "<=", ">", ">=", "in")
+            alias(
+              choice("==", "!=", "<", "<=", ">", ">=", "in"),
+              $.comparison_op
+            )
           ),
           repeat("\n"),
           field("right", $._additive_expression)
@@ -398,7 +379,7 @@ export default grammar({
       prec.left(PREC.ADDITIVE, alias(
         seq(
           field("left", $._additive_expression),
-          field("operator", choice("+", "-")),
+          field("operator", alias(choice("+", "-"), $.arithmetic_op)),
           repeat("\n"),
           field("right", $._multiplicative_expression)
         ),
@@ -411,7 +392,7 @@ export default grammar({
       prec.left(PREC.MULTIPLICATIVE, alias(
         seq(
           field("left", $._multiplicative_expression),
-          field("operator", choice("*", "/", "//")),
+          field("operator", alias(choice("*", "/", "//"), $.arithmetic_op)),
           field("right", $._unary_expression)
         ),
         $.binary
@@ -422,7 +403,10 @@ export default grammar({
     _unary_expression: $ => choice(
       prec(PREC.UNARY, alias(
         seq(
-          field("operator", choice("-", "not")),
+          field("operator", choice(
+            alias("-", $.arithmetic_op),
+            alias("not", $.logical_op)
+          )),
           field("argument", $._unary_expression)
         ),
         $.unary
@@ -434,7 +418,7 @@ export default grammar({
       prec.right(PREC.POWER, alias(
         seq(
           field("left", $._postfix_expression),
-          field("operator", "^"),
+          field("operator", alias("^", $.arithmetic_op)),
           field("right", $._unary_expression)
         ),
         $.binary
@@ -580,7 +564,7 @@ export default grammar({
 
     pattern: $ => choice(
       $.identifier,
-      alias($._list_pattern, $.list)
+      alias($._list_pattern, $.list_pattern)
     ),
 
     if_statement: $ => if_statement_rule($, $.if_statement, $._statement_list),
