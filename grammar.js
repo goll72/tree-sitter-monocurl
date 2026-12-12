@@ -544,7 +544,7 @@ export default grammar({
       )
     ),
 
-    _list_pattern: $ => seq(
+    list_pattern: $ => seq(
       "[",
       repeat("\n"),
       optional(
@@ -564,7 +564,7 @@ export default grammar({
 
     pattern: $ => choice(
       $.identifier,
-      alias($._list_pattern, $.list_pattern)
+      $.list_pattern
     ),
 
     if_statement: $ => if_statement_rule($, $.if_statement, $._statement_list),
