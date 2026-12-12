@@ -1,5 +1,5 @@
 {
-  description = "tree-sitter grammar for monocurl";
+  description = "monocurl grammar for tree-sitter";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
