@@ -243,6 +243,7 @@ export default grammar({
       "let",
       field("name", $.pattern),
       "=",
+      repeat("\n"),
       field("value", $.expression)
     ),
 
@@ -250,6 +251,7 @@ export default grammar({
       "var",
       field("name", $.pattern),
       "=",
+      repeat("\n"),
       field("value", $.expression)
     ),
 
@@ -257,6 +259,7 @@ export default grammar({
       "mesh",
       field("name", $.identifier),
       "=",
+      repeat("\n"),
       field("value", $.expression),
     ),
 
@@ -289,9 +292,14 @@ export default grammar({
       field("direction", $._direction)
     ),
 
-    string_literal: _ => seq(
+    string_literal: $ => seq(
       '"',
-      field("content", optional(token.immediate(/([^%"\n]|%[n"%])+/))),
+      field("content", optional(
+        alias(
+          token.immediate(/([^%"\n]|%[n"%])+/),
+          $.content
+        )
+      )),
       token.immediate('"')
     ),
 
@@ -324,6 +332,7 @@ export default grammar({
         seq(
           field("left", $._append_expression),
           field("operator", choice("=", ".=")),
+          repeat("\n"),
           field("right", $._assignment_expression)
         ),
         $.assignment

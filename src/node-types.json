@@ -243,6 +243,10 @@
           "named": true
         },
         {
+          "type": "assignment",
+          "named": true
+        },
+        {
           "type": "binary",
           "named": true
         },
@@ -388,6 +392,10 @@
         },
         {
           "type": "anim",
+          "named": true
+        },
+        {
+          "type": "assignment",
           "named": true
         },
         {
@@ -952,6 +960,10 @@
         },
         {
           "type": "anim",
+          "named": true
+        },
+        {
+          "type": "assignment",
           "named": true
         },
         {
@@ -1948,7 +1960,18 @@
   {
     "type": "string_literal",
     "named": true,
-    "fields": {}
+    "fields": {
+      "content": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "content",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "subscript",
@@ -2368,6 +2391,10 @@
     "type": "comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "content",
+    "named": true
   },
   {
     "type": "continue_statement",
