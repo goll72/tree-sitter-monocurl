@@ -104,7 +104,10 @@
 
 (nil_literal) @constant @constant.builtin
 
-(string_literal) @string
+[
+  (string_literal)
+  (multiline_string_literal)
+] @string
 
 [
   (int_literal)
