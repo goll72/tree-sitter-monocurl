@@ -25,33 +25,35 @@ const PREC = {
 
 /**
  * @param {RuleOrLiteral} rule
+ * @param {Partial<{ braced: boolean, leading_delim: boolean, trailing_delim: boolean, optional_body: boolean }>} opts
  */
-const statement_list_rule = (
+const statement_group_rule = (
   rule,
-  opts = { trailing_delim: true }
-) => seq(
-  rule,
-  repeat(seq(
-    repeat1(DELIM),
-    rule
-  )),
-  ...(opts.trailing_delim ? [repeat(DELIM)] : [])
-);
+  opts = {}
+) => {
+  let {
+    braced = true,
+    leading_delim = true,
+    trailing_delim = true,
+    optional_body = true
+  } = opts;
 
-/**
- * @template {string} T
- * @param {GrammarSymbols<T>} $
- * @param {RuleOrLiteral} body
- */
-const statement_group_rule = ($, body) => alias(
-  seq(
-    "{",
-    repeat("\n"),
-    optional(body),
-    "}"
-  ),
-  $.statement_group
-);
+  let statement_list = seq(
+    rule,
+    repeat(seq(
+      repeat1(DELIM),
+      rule
+    )),
+    ...(trailing_delim ? [repeat(DELIM)] : [])
+  );
+
+  return seq(
+    ...(braced ? ["{"] : []),
+    ...(leading_delim ? [repeat(DELIM)] : []),
+    ...(optional_body ? [optional(statement_list)] : [statement_list]),
+    ...(braced ? ["}"] : [])
+  );
+};
 
 /**
  * @template {string} T
@@ -66,11 +68,11 @@ const if_statement_rule = ($, recursor, body) => seq(
   field("condition", $.expression),
   ")",
   repeat("\n"),
-  field("consequence", statement_group_rule($, body)),
+  field("consequence", alias(body, $.statement_group)),
   optional(seq(
     "else",
     field("alternative", choice(
-      statement_group_rule($, body),
+      alias(body, $.statement_group),
       alias(recursor, $.if_statement)
     ))
   ))
@@ -89,7 +91,7 @@ const for_statement_rule = ($, body) => seq(
   field("iterable", $.expression),
   ")",
   repeat("\n"),
-  field("body", statement_group_rule($, body))
+  field("body", alias(body, $.statement_group))
 );
 
 /**
@@ -103,7 +105,7 @@ const while_statement_rule = ($, body) => seq(
   field("condition", $.expression),
   ")",
   repeat("\n"),
-  field("body", statement_group_rule($, body))
+  field("body", alias(body, $.statement_group))
 );
     
 export default grammar({
@@ -124,8 +126,8 @@ export default grammar({
   conflicts: $ => [
     [$.call],
     [$._decl_argument],
-    [$._decimal, $._integer],
-    [$._toplevel_anim_bound_statement_list]
+    [$.slide_section],
+    [$._toplevel_anim_bound_statement_group]
   ],
 
   word: $ => $.identifier,
@@ -133,8 +135,8 @@ export default grammar({
   rules: {
     source_file: $ => seq(
       repeat(DELIM),
-      optional($._import_statement_list),
-      optional($._toplevel_statement_list),
+      optional($._import_statement_group),
+      optional($._toplevel_statement_group),
       repeat(seq(
         $.slide_section,
         repeat(DELIM)
@@ -159,7 +161,10 @@ export default grammar({
       ))
     ),
 
-    _import_statement_list: $ => statement_list_rule($.import_statement),
+    _import_statement_group: $ => statement_group_rule(
+      $.import_statement,
+      { braced: false, leading_delim: false, optional_body: false }
+    ),
 
     identifier: _ => token(IDENT),
 
@@ -197,7 +202,7 @@ export default grammar({
       repeat("\n"),
       field("body", choice(
         $.expression,
-        statement_group_rule($, $._block_bound_statement_list),
+        $._block_bound_statement_group,
       ))
     ),
     
@@ -275,24 +280,27 @@ export default grammar({
       field("value", $.expression)
     ),
 
-    _integer: _ => prec.dynamic(1, /-?[0-9]+/),
-    _decimal: _ => prec.dynamic(0, choice(
-      /-?[0-9]+\.[0-9]+/,
-      /-?[0-9]+/
-    )),
+    _integer: _ => /-?[0-9]+/,
+    _decimal: _ => /-?[0-9]+\.[0-9]+/,
 
     _direction: $ => alias(token.immediate(/l|r|u|d|f|b/), $.direction),
     _unit: $ => alias(token.immediate("dg"), $.unit),
-    
+
     int_literal: $ => $._integer,
 
-    float_literal: $ => prec(1, seq(
-      field("value", alias($._decimal, $.number)),
-      optional(field("unit", $._unit))
-    )),
+    float_literal: $ => choice(
+      seq(
+        field("value", alias($._decimal, $.number)),
+        optional(field("unit", $._unit))
+      ),
+      seq(
+        field("value", alias($._integer, $.number)),
+        field("unit", $._unit)
+      )
+    ),
 
     direction_literal: $ => seq(
-      field("magnitude", alias($._decimal, $.number)),
+      field("magnitude", alias(choice($._decimal, $._integer), $.number)),
       field("direction", $._direction)
     ),
 
@@ -318,12 +326,12 @@ export default grammar({
 
     block: $ => seq(
       "block",
-      field("body", statement_group_rule($, $._block_bound_statement_list))
+      field("body", alias($._block_bound_statement_group, $.statement_group))
     ),
 
     anim: $ => seq(
       "anim",
-      field("body", statement_group_rule($, $._anim_bound_statement_list)),
+      field("body", alias($._anim_bound_statement_group, $.statement_group)),
     ),
 
     expression: $ => $._assignment_expression,
@@ -591,20 +599,20 @@ export default grammar({
       $.list_pattern
     ),
 
-    if_statement: $ => if_statement_rule($, $.if_statement, $._statement_list),
-    _block_bound_if_statement: $ => if_statement_rule($, $._block_bound_if_statement, $._block_bound_statement_list),
-    _loop_bound_if_statement: $ => if_statement_rule($, $._loop_bound_if_statement, $._loop_bound_statement_list),
-    _block_loop_bound_if_statement: $ => if_statement_rule($, $._block_loop_bound_if_statement, $._block_loop_bound_statement_list),
-    _anim_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_bound_statement_list),
-    _anim_loop_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_loop_bound_statement_list),
+    if_statement: $ => if_statement_rule($, $.if_statement, $._statement_group),
+    _block_bound_if_statement: $ => if_statement_rule($, $._block_bound_if_statement, $._block_bound_statement_group),
+    _loop_bound_if_statement: $ => if_statement_rule($, $._loop_bound_if_statement, $._loop_bound_statement_group),
+    _block_loop_bound_if_statement: $ => if_statement_rule($, $._block_loop_bound_if_statement, $._block_loop_bound_statement_group),
+    _anim_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_bound_statement_group),
+    _anim_loop_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_loop_bound_statement_group),
     
-    for_statement: $ => for_statement_rule($, $._loop_bound_statement_list),
-    _block_bound_for_statement: $ => for_statement_rule($, $._block_loop_bound_statement_list),
-    _anim_bound_for_statement: $ => for_statement_rule($, $._anim_loop_bound_statement_list),
+    for_statement: $ => for_statement_rule($, $._loop_bound_statement_group),
+    _block_bound_for_statement: $ => for_statement_rule($, $._block_loop_bound_statement_group),
+    _anim_bound_for_statement: $ => for_statement_rule($, $._anim_loop_bound_statement_group),
     
-    while_statement: $ => while_statement_rule($, $._loop_bound_statement_list),
-    _block_bound_while_statement: $ => while_statement_rule($, $._block_loop_bound_statement_list),
-    _anim_bound_while_statement: $ => while_statement_rule($, $._anim_loop_bound_statement_list),
+    while_statement: $ => while_statement_rule($, $._loop_bound_statement_group),
+    _block_bound_while_statement: $ => while_statement_rule($, $._block_loop_bound_statement_group),
+    _anim_bound_while_statement: $ => while_statement_rule($, $._anim_loop_bound_statement_group),
           
     print_statement: $ => seq(
       "print",
@@ -721,20 +729,24 @@ export default grammar({
       $._invariant_statement
     ),
 
-    _statement_list: $ => statement_list_rule($._statement),
-    _toplevel_statement_list: $ => statement_list_rule($._toplevel_statement),
+    _statement_group: $ => statement_group_rule($._statement),
 
-    _block_bound_statement_list: $ => statement_list_rule($._block_bound_statement),
-    _loop_bound_statement_list: $ => statement_list_rule($._loop_bound_statement),
+    _block_bound_statement_group: $ => statement_group_rule($._block_bound_statement),
+    _loop_bound_statement_group: $ => statement_group_rule($._loop_bound_statement),
 
-    _block_loop_bound_statement_list: $ => statement_list_rule($._block_loop_bound_statement),
+    _block_loop_bound_statement_group: $ => statement_group_rule($._block_loop_bound_statement),
 
-    _anim_bound_statement_list: $ => statement_list_rule($._anim_bound_statement),
-    _anim_loop_bound_statement_list: $ => statement_list_rule($._anim_loop_bound_statement),
+    _anim_bound_statement_group: $ => statement_group_rule($._anim_bound_statement),
+    _anim_loop_bound_statement_group: $ => statement_group_rule($._anim_loop_bound_statement),
 
-    _toplevel_anim_bound_statement_list: $ => statement_list_rule(
+    _toplevel_statement_group: $ => statement_group_rule(
+      $._toplevel_statement,
+      { braced: false, leading_delim: false, optional_body: false }
+    ),
+
+    _toplevel_anim_bound_statement_group: $ => statement_group_rule(
       $._toplevel_anim_bound_statement,
-      { trailing_delim: false }
+      { braced: false, trailing_delim: false, optional_body: false }
     ),
 
     slide_section: $ => seq(
@@ -742,12 +754,9 @@ export default grammar({
       field("name", $.string_literal),
       "\n",
       field("body", alias(
-        seq(
-          repeat("\n"),
-          $._toplevel_anim_bound_statement_list
-        ),
+        optional($._toplevel_anim_bound_statement_group),
         $.statement_group
-      ))
+      )),
     ),
   }
 });
