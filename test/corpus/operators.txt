@@ -1,0 +1,258 @@
+===
+operators
+===
+
+import std.anim
+import std.mesh
+import std.color
+
+let soft_badge = operator |
+target,
+col|
+
+
+    fill{alpha{0.18} col}
+
+	
+    stroke{
+        col,
+        2    }
+    target
+
+mesh markers = [
+    center{1.2l} soft_badge{BLUE} Circle(0.35),
+    center{1.2r} soft_badge{ORANGE} Square(0.6)
+]
+
+---
+
+(source_file
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (operator
+        (lambda
+          arguments: (argument_list
+            name: (argument)
+            name: (argument))
+          body: (expression
+            (operator_call
+              operator: (identifier)
+              value: (argument
+                (operator_call
+                  operator: (identifier)
+                  value: (argument
+                    (float_literal
+                      value: (number)))
+                  target: (identifier)))
+              target: (operator_call
+                operator: (identifier)
+                value: (argument
+                  (identifier))
+                value: (argument
+                  (int_literal))
+                target: (identifier))))))))
+  (mesh_binding
+    name: (identifier)
+    value: (expression
+      (list
+        (expression
+          (operator_call
+            operator: (identifier)
+            value: (argument
+              (direction_literal
+                magnitude: (number)
+                direction: (direction)))
+            target: (operator_call
+              operator: (identifier)
+              value: (argument
+                (identifier))
+              target: (call
+                function: (identifier)
+                value: (argument
+                  (float_literal
+                    value: (number)))))))
+        (expression
+          (operator_call
+            operator: (identifier)
+            value: (argument
+              (direction_literal
+                magnitude: (number)
+                direction: (direction)))
+            target: (operator_call
+              operator: (identifier)
+              value: (argument
+                (identifier))
+              target: (call
+                function: (identifier)
+                value: (argument
+                  (float_literal
+                    value: (number)))))))))))
+===
+dot_binary_operator
+===
+
+import std.mesh
+import std.anim
+
+let x = 0
+var y = 1
+mesh z = Circle(2)
+param r = 2
+
+
+slide "ok"
+	# play []
+	param k = 10
+
+	let a = 1
+	var b = 2
+	mesh c = Circle(2)
+
+	if (1 == 1) {
+		let g = 1
+		var h = 2
+		mesh i = Circle(2)
+	}
+
+	let typ = Typst([=[
+		#set text(font: "Libertinus Math")
+
+		$ sum_(i = 0)^oo i^2 $
+	]=])
+
+	let tex = Tex([=[
+		
+	]=])
+
+	let lol = [=[fdsfdsfdsfdsfs
+	fdsfdsfs
+	fddfdd]=]
+
+slide "2"
+	param t = 10
+
+---
+
+(source_file
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (int_literal)))
+  (var_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (int_literal)))
+  (mesh_binding
+    name: (identifier)
+    value: (expression
+      (call
+        function: (identifier)
+        value: (argument
+          (int_literal)))))
+  (param_binding
+    name: (identifier)
+    value: (expression
+      (int_literal)))
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    (comment)
+    body: (statement_group
+      (param_binding
+        name: (identifier)
+        value: (expression
+          (int_literal)))
+      (let_binding
+        name: (pattern
+          (identifier_pattern))
+        value: (expression
+          (int_literal)))
+      (var_binding
+        name: (pattern
+          (identifier_pattern))
+        value: (expression
+          (int_literal)))
+      (mesh_binding
+        name: (identifier)
+        value: (expression
+          (call
+            function: (identifier)
+            value: (argument
+              (int_literal)))))
+      (if_statement
+        condition: (expression
+          left: (binary
+            (int_literal))
+          operator: (comparison_op)
+          right: (binary
+            (int_literal)))
+        consequence: (statement_group
+          (let_binding
+            name: (pattern
+              (identifier_pattern))
+            value: (expression
+              (int_literal)))
+          (var_binding
+            name: (pattern
+              (identifier_pattern))
+            value: (expression
+              (int_literal)))
+          (mesh_binding
+            name: (identifier)
+            value: (expression
+              (call
+                function: (identifier)
+                value: (argument
+                  (int_literal)))))))
+      (let_binding
+        name: (pattern
+          (identifier_pattern))
+        value: (expression
+          (call
+            function: (identifier)
+            value: (argument
+              (multiline_string_literal
+                content: (string_content))))))
+      (let_binding
+        name: (pattern
+          (identifier_pattern))
+        value: (expression
+          (call
+            function: (identifier)
+            value: (argument
+              (multiline_string_literal
+                content: (string_content))))))
+      (let_binding
+        name: (pattern
+          (identifier_pattern))
+        value: (expression
+          (multiline_string_literal
+            content: (string_content))))))
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (param_binding
+        name: (identifier)
+        value: (expression
+          (int_literal))))))
+

@@ -1,0 +1,81 @@
+===
+imports_and_declarations
+===
+
+import std.mesh
+
+mesh c = Circle(radius: 2)
+
+print c.radius
+
+var x = [1]
+	var y = [2]
+
+x = x .. (y = 3)
+
+param t = 2
+
+print x
+print $ t
+
+---
+
+(source_file
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (mesh_binding
+    name: (identifier)
+    value: (expression
+      (call
+        function: (identifier)
+        label: (argument)
+        arguments: (argument)
+        value: (argument
+          (int_literal)))))
+  (print_statement
+    value: (expression
+      (access
+        value: (identifier)
+        attribute: (identifier))))
+  (var_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (list
+        (expression
+          (int_literal)))))
+  (var_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (list
+        (expression
+          (int_literal)))))
+  (expression
+    left: (assignment
+      (identifier))
+    operator: (assignment_op)
+    right: (assignment
+      left: (binary
+        (identifier))
+      operator: (append_op)
+      right: (binary
+        (expression
+          left: (assignment
+            (identifier))
+          operator: (assignment_op)
+          right: (assignment
+            (int_literal))))))
+  (param_binding
+    name: (identifier)
+    value: (expression
+      (int_literal)))
+  (print_statement
+    value: (expression
+      (identifier)))
+  (print_statement
+    value: (expression
+      (stateful_reference
+        name: (identifier)))))
+

@@ -1,0 +1,94 @@
+===
+multiline_function_call
+===
+
+let f = |x, y, z| {
+	return x + y / z
+}
+
+f(
+	1,
+	2
+	,
+	3
+)
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument)
+          name: (argument)
+          name: (argument))
+        body: (statement_group
+          (return_statement
+            value: (expression
+              left: (binary
+                (identifier))
+              operator: (arithmetic_op)
+              right: (binary
+                left: (binary
+                  (identifier))
+                operator: (arithmetic_op)
+                right: (binary
+                  (identifier)))))))))
+  (expression
+    (call
+      function: (identifier)
+      value: (argument
+        (int_literal))
+      value: (argument
+        (int_literal))
+      value: (argument
+        (int_literal)))))
+===
+multiline_parenthesized_expression
+===
+
+let a = (
+	1+
+	1
+)
+
+let b = 1 +
+1
+
+print a
+print b
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (expression
+        left: (binary
+          (int_literal))
+        operator: (arithmetic_op)
+        (binary)
+        right: (binary
+          (int_literal)))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      left: (binary
+        (int_literal))
+      operator: (arithmetic_op)
+      (binary)
+      right: (binary
+        (int_literal))))
+  (print_statement
+    value: (expression
+      (identifier)))
+  (print_statement
+    value: (expression
+      (identifier))))
+

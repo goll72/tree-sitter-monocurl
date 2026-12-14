@@ -1,0 +1,240 @@
+===
+while_loop
+===
+
+slide "test"
+    while (x >= 0) {
+        x = x - 1
+    }
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (while_statement
+        condition: (expression
+          left: (binary
+            (identifier))
+          operator: (comparison_op)
+          right: (binary
+            (int_literal)))
+        body: (statement_group
+          (expression
+            left: (assignment
+              (identifier))
+            operator: (assignment_op)
+            right: (assignment
+              left: (binary
+                (identifier))
+              operator: (arithmetic_op)
+              right: (binary
+                (int_literal)))))))))
+===
+for_loop
+===
+
+slide "x"
+	play Wait(0.1)
+	for (i in []) {
+		play Wait(0.5)
+	}
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (play_statement
+        value: (expression
+          (call
+            function: (identifier)
+            value: (argument
+              (float_literal
+                value: (number))))))
+      (for_statement
+        pattern: (pattern
+          (identifier_pattern))
+        iterable: (expression
+          (list))
+        body: (statement_group
+          (play_statement
+            value: (expression
+              (call
+                function: (identifier)
+                value: (argument
+                  (float_literal
+                    value: (number)))))))))))
+===
+complex_control_flow
+===
+
+import std.math
+import std.util
+import std.mesh
+import std.color
+import std.anim
+import std.scene
+
+var x = 0
+
+slide "ok"
+    play anim {
+        play Wait(0)
+    }
+
+    while (x >= 0) {
+        x = x - 1
+    }
+
+    let u = block {
+        . 1
+        . 2
+    }
+
+    for (i in u) {
+        print i
+    }
+
+    x = - -10 
+
+    let [] = []
+
+    # ok
+    if (1 == 1) {
+        x = x + 1
+    }
+
+    print x
+
+    let x = [|| 1]
+
+---
+
+(source_file
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (var_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (int_literal)))
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (play_statement
+        value: (expression
+          (anim
+            body: (statement_group
+              (play_statement
+                value: (expression
+                  (call
+                    function: (identifier)
+                    value: (argument
+                      (int_literal)))))))))
+      (while_statement
+        condition: (expression
+          left: (binary
+            (identifier))
+          operator: (comparison_op)
+          right: (binary
+            (int_literal)))
+        body: (statement_group
+          (expression
+            left: (assignment
+              (identifier))
+            operator: (assignment_op)
+            right: (assignment
+              left: (binary
+                (identifier))
+              operator: (arithmetic_op)
+              right: (binary
+                (int_literal))))))
+      (let_binding
+        name: (pattern
+          (identifier_pattern))
+        value: (expression
+          (block
+            body: (statement_group
+              (dot_statement
+                value: (expression
+                  (int_literal)))
+              (dot_statement
+                value: (expression
+                  (int_literal)))))))
+      (for_statement
+        pattern: (pattern
+          (identifier_pattern))
+        iterable: (expression
+          (identifier))
+        body: (statement_group
+          (print_statement
+            value: (expression
+              (identifier)))))
+      (expression
+        left: (assignment
+          (identifier))
+        operator: (assignment_op)
+        right: (assignment
+          operator: (arithmetic_op)
+          argument: (unary
+            (int_literal))))
+      (let_binding
+        name: (pattern
+          (list_pattern))
+        value: (expression
+          (list)))
+      (comment)
+      (if_statement
+        condition: (expression
+          left: (binary
+            (int_literal))
+          operator: (comparison_op)
+          right: (binary
+            (int_literal)))
+        consequence: (statement_group
+          (expression
+            left: (assignment
+              (identifier))
+            operator: (assignment_op)
+            right: (assignment
+              left: (binary
+                (identifier))
+              operator: (arithmetic_op)
+              right: (binary
+                (int_literal))))))
+      (print_statement
+        value: (expression
+          (identifier)))
+      (let_binding
+        name: (pattern
+          (identifier_pattern))
+        value: (expression
+          (list
+            (expression
+              (lambda
+                arguments: (argument_list)
+                body: (expression
+                  (int_literal))))))))))
+

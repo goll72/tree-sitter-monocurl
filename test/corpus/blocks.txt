@@ -1,0 +1,23 @@
+===
+block_with_dot_statements
+===
+
+slide "test"
+    block {
+        . 1
+    }
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (expression
+        (block
+          body: (statement_group
+            (dot_statement
+              value: (expression
+                (int_literal)))))))))
+

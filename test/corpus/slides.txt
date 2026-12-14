@@ -1,0 +1,68 @@
+===
+multiple_slide_sections
+===
+
+slide "1"
+	print "a"
+
+slide "2"
+	print "b"
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (print_statement
+        value: (expression
+          (string_literal
+            content: (string_content))))))
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (print_statement
+        value: (expression
+          (string_literal
+            content: (string_content)))))))
+===
+slide_section_with_blank_line
+===
+
+slide "x"
+	play Wait(0.1)
+
+	for (i in []) {
+		play Wait(0.5)
+	}
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (play_statement
+        value: (expression
+          (call
+            function: (identifier)
+            value: (argument
+              (float_literal
+                value: (number))))))
+      (for_statement
+        pattern: (pattern
+          (identifier_pattern))
+        iterable: (expression
+          (list))
+        body: (statement_group
+          (play_statement
+            value: (expression
+              (call
+                function: (identifier)
+                value: (argument
+                  (float_literal
+                    value: (number)))))))))))
+

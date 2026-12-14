@@ -1,0 +1,311 @@
+===
+funky_lambdas
+===
+
+let f = |x = 10| {
+	return nil
+}
+
+let g = |x
+= 10| {
+	return nil
+}
+
+let h = |x =
+10| {
+	return nil
+}
+
+let i = |x
+,
+y| {
+	return nil
+}
+
+let j = |x
+= 10,
+y = 20| {
+	return nil
+}
+
+f(11)
+j(12, 1)
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument)
+          (argument)
+          default: (argument
+            (int_literal)))
+        body: (statement_group
+          (return_statement
+            value: (expression
+              (nil_literal)))))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument)
+          (argument)
+          (argument)
+          default: (argument
+            (int_literal)))
+        body: (statement_group
+          (return_statement
+            value: (expression
+              (nil_literal)))))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument)
+          (argument)
+          (argument)
+          default: (argument
+            (int_literal)))
+        body: (statement_group
+          (return_statement
+            value: (expression
+              (nil_literal)))))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument)
+          name: (argument))
+        body: (statement_group
+          (return_statement
+            value: (expression
+              (nil_literal)))))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument)
+          (argument)
+          (argument)
+          default: (argument
+            (int_literal))
+          name: (argument)
+          (argument)
+          default: (argument
+            (int_literal)))
+        body: (statement_group
+          (return_statement
+            value: (expression
+              (nil_literal)))))))
+  (expression
+    (call
+      function: (identifier)
+      value: (argument
+        (int_literal))))
+  (expression
+    (call
+      function: (identifier)
+      value: (argument
+        (int_literal))
+      value: (argument
+        (int_literal)))))
+===
+lambda_default_argument
+===
+
+let y = [1]
+
+# let f = |z, x
+# =
+# block { . 1; . 2 }, w| { return x .. 1 .. z .. w }
+
+let f = |x = y[0] = y[0] + 1| { return x - y }
+
+print f(0)
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (list
+        (expression
+          (int_literal)))))
+  (comment)
+  (comment)
+  (comment)
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument)
+          (argument)
+          default: (argument
+            left: (assignment
+              (subscript
+                value: (identifier)
+                index: (expression
+                  (int_literal))))
+            operator: (assignment_op)
+            right: (assignment
+              left: (binary
+                (subscript
+                  value: (identifier)
+                  index: (expression
+                    (int_literal))))
+              operator: (arithmetic_op)
+              right: (binary
+                (int_literal)))))
+        body: (statement_group
+          (return_statement
+            value: (expression
+              left: (binary
+                (identifier))
+              operator: (arithmetic_op)
+              right: (binary
+                (identifier))))))))
+  (print_statement
+    value: (expression
+      (call
+        function: (identifier)
+        value: (argument
+          (int_literal))))))
+===
+native_function_call
+===
+
+let f = |x| x + 1
+
+__monocurl__native__ f()
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument))
+        body: (expression
+          left: (binary
+            (identifier))
+          operator: (arithmetic_op)
+          right: (binary
+            (int_literal))))))
+  (expression
+    (call
+      (native_marker)
+      function: (identifier))))
+===
+lambda_with_block_body
+===
+
+let f = |x| {
+	. 1
+}
+
+
+print f(0)
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument))
+        body: (statement_group
+          (dot_statement
+            value: (expression
+              (int_literal)))))))
+  (print_statement
+    value: (expression
+      (call
+        function: (identifier)
+        value: (argument
+          (int_literal))))))
+
+===
+lambda_returning_block_expression
+===
+
+let f = |x| block { . 1 }
+print f(0)
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument))
+        body: (expression
+          (block
+            body: (statement_group
+              (dot_statement
+                value: (expression
+                  (int_literal)))))))))
+  (print_statement
+    value: (expression
+      (call
+        function: (identifier)
+        value: (argument
+          (int_literal))))))
+
+===
+lambda_returning_anim_expression
+===
+
+let f = |x| anim { play Wait(0) }
+print f(0)
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (lambda
+        arguments: (argument_list
+          name: (argument))
+        body: (expression
+          (anim
+            body: (statement_group
+              (play_statement
+                value: (expression
+                  (call
+                    function: (identifier)
+                    value: (argument
+                      (int_literal)))))))))))
+  (print_statement
+    value: (expression
+      (call
+        function: (identifier)
+        value: (argument
+          (int_literal))))))
+

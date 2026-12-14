@@ -1,0 +1,48 @@
+===
+top_level_print
+===
+
+print 1
+
+---
+
+(source_file
+  (print_statement
+    value: (expression
+      (int_literal))))
+===
+print_in_slide
+===
+
+slide "test"
+    print 1
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (print_statement
+        value: (expression
+          (int_literal))))))
+===
+return_statement
+===
+
+|| {
+	return nil
+}
+
+---
+
+(source_file
+  (expression
+    (lambda
+      arguments: (argument_list)
+      body: (statement_group
+        (return_statement
+          value: (expression
+            (nil_literal)))))))
+

@@ -1,0 +1,56 @@
+===
+multiline_string_literal
+===
+
+let x = [=[
+fdsddfdsfd
+fdd
+fdsfdsdsf
+fds
+fdsfdsfsd
+]=]
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (multiline_string_literal
+        content: (string_content)))))
+===
+string_literals
+===
+
+let a = "ok"
+let c = "%%%""
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (string_literal
+        content: (string_content))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (string_literal
+        content: (string_content)))))
+===
+raw_multiline_string
+===
+
+[=[xyz]=]
+
+---
+
+(source_file
+  (expression
+    (multiline_string_literal
+      content: (string_content))))
+

@@ -1,0 +1,98 @@
+===
+int_literals_and_type_of
+===
+
+import std.util
+
+let b = 1b
+let k = 180dg
+let u = 180.0dg
+
+print b
+print type_of(1)
+print type_of(1.0)
+
+---
+
+(source_file
+  (import_statement
+    module: (identifier)
+    module: (identifier))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (direction_literal
+        magnitude: (number)
+        direction: (direction))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (float_literal
+        value: (number)
+        unit: (unit))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (float_literal
+        value: (number)
+        unit: (unit))))
+  (print_statement
+    value: (expression
+      (identifier)))
+  (print_statement
+    value: (expression
+      (call
+        function: (identifier)
+        value: (argument
+          (int_literal)))))
+  (print_statement
+    value: (expression
+      (call
+        function: (identifier)
+        value: (argument
+          (float_literal
+            value: (number)))))))
+===
+weird_let_assignment
+===
+
+let x=
+1
+
+print x
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (int_literal)))
+  (print_statement
+    value: (expression
+      (identifier))))
+===
+leading_newlines_and_comments
+===
+
+
+
+# fdfddf
+;;;
+
+let ok = 1
+
+---
+
+(source_file
+  (comment)
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (int_literal))))
+

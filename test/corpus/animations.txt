@@ -1,0 +1,62 @@
+===
+animation
+===
+
+
+let u = anim {
+	play Wait(0)
+	print 1
+}
+
+print u
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (anim
+        body: (statement_group
+          (play_statement
+            value: (expression
+              (call
+                function: (identifier)
+                value: (argument
+                  (int_literal)))))
+          (print_statement
+            value: (expression
+              (int_literal)))))))
+  (print_statement
+    value: (expression
+      (identifier))))
+
+===
+anim_with_single_expression
+===
+
+let u = anim {
+	play Wait(0)
+}
+print u
+
+---
+
+(source_file
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (expression
+      (anim
+        body: (statement_group
+          (play_statement
+            value: (expression
+              (call
+                function: (identifier)
+                value: (argument
+                  (int_literal)))))))))
+  (print_statement
+    value: (expression
+      (identifier))))
+

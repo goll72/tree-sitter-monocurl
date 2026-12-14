@@ -1,0 +1,75 @@
+===
+multiple_slide_sections_no_extra_newline
+===
+
+slide "1"
+	print "foo"
+slide "2"
+	print "bar"
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (print_statement
+        value: (expression
+          (string_literal
+            content: (string_content))))))
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (print_statement
+        value: (expression
+          (string_literal
+            content: (string_content)))))))
+
+===
+multiple_slide_sections_extra_newline
+===
+
+slide "1"
+	print "foo"
+
+slide "2"
+	print "bar"
+
+---
+
+(source_file
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (print_statement
+        value: (expression
+          (string_literal
+            content: (string_content))))))
+  (slide_section
+    name: (string_literal
+      content: (string_content))
+    body: (statement_group
+      (print_statement
+        value: (expression
+          (string_literal
+            content: (string_content)))))))
+
+===
+basic_for
+===
+
+for (i in []) {
+	
+}
+
+---
+
+(source_file
+  (for_statement
+    pattern: (pattern (identifier_pattern))
+    iterable: (expression (list))
+    body: (statement_group)
+  ))
