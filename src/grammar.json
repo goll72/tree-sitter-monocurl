@@ -40,8 +40,20 @@
         {
           "type": "REPEAT",
           "content": {
-            "type": "SYMBOL",
-            "name": "slide_section"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "slide_section"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "\\n|;"
+                }
+              }
+            ]
           }
         }
       ]
@@ -4124,41 +4136,6 @@
         }
       ]
     },
-    "_toplevel_anim_bound_statement_list": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_toplevel_anim_bound_statement"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "REPEAT1",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "\\n|;"
-                }
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_toplevel_anim_bound_statement"
-              }
-            ]
-          }
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "PATTERN",
-            "value": "\\n|;"
-          }
-        }
-      ]
-    },
     "_anim_loop_bound_statement_list": {
       "type": "SEQ",
       "members": [
@@ -4190,6 +4167,34 @@
           "content": {
             "type": "PATTERN",
             "value": "\\n|;"
+          }
+        }
+      ]
+    },
+    "_toplevel_anim_bound_statement_list": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_toplevel_anim_bound_statement"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "REPEAT1",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "\\n|;"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_toplevel_anim_bound_statement"
+              }
+            ]
           }
         }
       ]
@@ -4261,6 +4266,9 @@
     [
       "_decimal",
       "_integer"
+    ],
+    [
+      "_toplevel_anim_bound_statement_list"
     ]
   ],
   "precedences": [],

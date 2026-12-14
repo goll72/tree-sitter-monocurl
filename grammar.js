@@ -26,13 +26,16 @@ const PREC = {
 /**
  * @param {RuleOrLiteral} rule
  */
-const statement_list_rule = rule => seq(
+const statement_list_rule = (
+  rule,
+  opts = { trailing_delim: true }
+) => seq(
   rule,
   repeat(seq(
     repeat1(DELIM),
     rule
   )),
-  repeat(DELIM)
+  ...(opts.trailing_delim ? [repeat(DELIM)] : [])
 );
 
 /**
@@ -121,7 +124,8 @@ export default grammar({
   conflicts: $ => [
     [$.call],
     [$._decl_argument],
-    [$._decimal, $._integer]
+    [$._decimal, $._integer],
+    [$._toplevel_anim_bound_statement_list]
   ],
 
   word: $ => $.identifier,
@@ -131,7 +135,10 @@ export default grammar({
       repeat(DELIM),
       optional($._import_statement_list),
       optional($._toplevel_statement_list),
-      repeat($.slide_section)
+      repeat(seq(
+        $.slide_section,
+        repeat(DELIM)
+      ))
     ),
 
     comment: _ => token(
@@ -723,9 +730,12 @@ export default grammar({
     _block_loop_bound_statement_list: $ => statement_list_rule($._block_loop_bound_statement),
 
     _anim_bound_statement_list: $ => statement_list_rule($._anim_bound_statement),
-    _toplevel_anim_bound_statement_list: $ => statement_list_rule($._toplevel_anim_bound_statement),
-    
     _anim_loop_bound_statement_list: $ => statement_list_rule($._anim_loop_bound_statement),
+
+    _toplevel_anim_bound_statement_list: $ => statement_list_rule(
+      $._toplevel_anim_bound_statement,
+      { trailing_delim: false }
+    ),
 
     slide_section: $ => seq(
       "slide",
