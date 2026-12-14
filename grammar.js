@@ -183,26 +183,28 @@ export default grammar({
       $.argument
     ),
 
-    lambda: $ => seq(
-      field("arguments", seq(
-        "|",
-        repeat("\n"),
-        optional(seq(
-          $._decl_argument,
-          repeat(seq(
-            repeat("\n"),
-            ",",
-            repeat("\n"),
-            $._decl_argument
-          )),
+    argument_list: $ => seq(
+      "|",
+      repeat("\n"),
+      optional(seq(
+        $._decl_argument,
+        repeat(seq(
           repeat("\n"),
+          ",",
+          repeat("\n"),
+          $._decl_argument
         )),
-        "|"
+        repeat("\n"),
       )),
+      "|"
+    ), 
+
+    lambda: $ => seq(
+      field("arguments", $.argument_list),
       repeat("\n"),
       field("body", choice(
         $.expression,
-        $._block_bound_statement_group,
+        alias($._block_bound_statement_group, $.statement_group)
       ))
     ),
     
@@ -753,10 +755,12 @@ export default grammar({
       "slide",
       field("name", $.string_literal),
       "\n",
-      field("body", alias(
-        optional($._toplevel_anim_bound_statement_group),
-        $.statement_group
-      )),
+      field("body", optional(
+        alias(
+          $._toplevel_anim_bound_statement_group,
+          $.statement_group
+        )
+      ))
     ),
   }
 });

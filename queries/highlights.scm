@@ -21,16 +21,19 @@
     label: (identifier) @label))
 
 (lambda
-  arguments: (argument
-    name: (identifier) @variable.parameter))
+  arguments: (argument_list
+    (argument
+      name: (identifier) @variable.parameter)))
 
 (lambda
-  arguments: (argument
-    default: (_) @variable.parameter.default))
+  arguments: (argument_list
+    (argument
+      default: (_) @variable.parameter.default)))
 
 (lambda
-  arguments: (argument
-    ref: "&" @operator))
+  arguments: (argument_list
+    (argument
+      ref: "&" @operator)))
 
 (operator_call
   operator: (identifier) @function.operator)
@@ -38,59 +41,76 @@
 (access
   attribute: (identifier) @property @variable.other.member)
 
-"anim" @keyword
-"block" @keyword
-"else" @keyword @keyword.control.conditional
-"if" @keyword @keyword.control.conditional
-"in" @keyword
-"import" @keyword
-"mesh" @keyword
-"operator" @keyword
-"param" @keyword
-"play" @keyword
-"print" @keyword
-"return" @keyword
-"slide" @keyword
+[
+  "anim" 
+  "block" 
+  "in" 
+  "import" 
+  "mesh" 
+  "operator" 
+  "param" 
+  "play" 
+  "print" 
+  "return" 
+  "slide" 
+] @keyword
 
-"let" @keyword @keyword.storage.type
-"var" @keyword @keyword.storage.type
+[
+  "else"
+  "if"
+] @keyword @keyword.control.conditional
 
-"for" @keyword @keyword.control.repeat
-"while" @keyword @keyword.control.repeat
+[
+  "let"
+  "var"
+] @keyword @keyword.storage.type
 
-; "and", "or", "not"
-(logical_op) @keyword
+[
+  "for" 
+  "while"
+] @keyword @keyword.control.repeat
 
-; "break", "continue"
-(break_statement) @keyword
-(continue_statement) @keyword
+[
+  ; "and", "or", "not"
+  (logical_op)
 
-"&" @operator
-"$" @operator
-"=" @operator
-"." @operator
+  ; "break", "continue"
+  (break_statement)
+  (continue_statement)
+] @keyword
 
-"(" @punctuation.bracket
-")" @punctuation.bracket
-"[" @punctuation.bracket
-"]" @punctuation.bracket
-"{" @punctuation.bracket
-"}" @punctuation.bracket
+[
+  "&"
+  "$"
+  "="
+  "."
 
+  (arithmetic_op)
+  (comparison_op)
+  (assignment_op)
+  (append_op)
+] @operator
+
+[
+  "("
+  ")"
+  "["
+  "]"
+  "{"
+  "}"
+] @punctuation.bracket
+  
 "," @punctuation.delimiter
-
-(arithmetic_op) @operator
-(comparison_op) @operator
-(assignment_op) @operator
-(append_op) @operator
 
 (nil_literal) @constant @constant.builtin
 
 (string_literal) @string
 
-(int_literal) @number @constant.numeric
-(float_literal) @number @constant.numeric
-(direction_literal) @number @constant.numeric
+[
+  (int_literal)
+  (float_literal)
+  (direction_literal)
+] @number @constant.numeric
 
 (comment) @comment 
 

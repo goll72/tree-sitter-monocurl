@@ -1,6 +1,7 @@
-(source_file) @local.scope
-(slide_section) @local.scope
-(statement_group) @local.scope
+[
+  (source_file)
+  (statement_group)
+] @local.scope
 
 ; let and var bindings as well as destructuring in for loops
 (identifier_pattern) @local.definition
@@ -12,8 +13,9 @@
   name: (identifier) @local.definition)
 
 (lambda
-  arguments: (argument
-    name: (identifier) @local.definition))
+  arguments: (argument_list
+    (argument
+      name: (identifier) @local.definition)))
 
 (expression
   (identifier) @local.reference)
