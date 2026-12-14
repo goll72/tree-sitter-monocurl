@@ -897,6 +897,32 @@
         }
       ]
     },
+    "multiline_string_literal": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_multiline_string_start"
+        },
+        {
+          "type": "FIELD",
+          "name": "content",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_multiline_string_content"
+            },
+            "named": true,
+            "value": "string_content"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_multiline_string_end"
+        }
+      ]
+    },
     "nil_literal": {
       "type": "STRING",
       "value": "nil"
@@ -1989,6 +2015,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "multiline_string_literal"
+        },
+        {
+          "type": "SYMBOL",
           "name": "nil_literal"
         },
         {
@@ -2126,8 +2156,13 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "identifier"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          },
+          "named": true,
+          "value": "identifier_pattern"
         },
         {
           "type": "SYMBOL",
@@ -4175,18 +4210,32 @@
           }
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "STRING",
-            "value": "\n"
-          }
+          "type": "STRING",
+          "value": "\n"
         },
         {
           "type": "FIELD",
           "name": "body",
           "content": {
-            "type": "SYMBOL",
-            "name": "_toplevel_anim_bound_statement_list"
+            "type": "ALIAS",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "STRING",
+                    "value": "\n"
+                  }
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_toplevel_anim_bound_statement_list"
+                }
+              ]
+            },
+            "named": true,
+            "value": "statement_group"
           }
         }
       ]
@@ -4215,7 +4264,20 @@
     ]
   ],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "_multiline_string_start"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_multiline_string_content"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_multiline_string_end"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}

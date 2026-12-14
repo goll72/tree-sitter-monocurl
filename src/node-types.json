@@ -78,6 +78,10 @@
             "named": true
           },
           {
+            "type": "multiline_string_literal",
+            "named": true
+          },
+          {
             "type": "nil_literal",
             "named": true
           },
@@ -255,6 +259,10 @@
           "named": true
         },
         {
+          "type": "multiline_string_literal",
+          "named": true
+        },
+        {
           "type": "nil_literal",
           "named": true
         },
@@ -415,6 +423,10 @@
           "named": true
         },
         {
+          "type": "multiline_string_literal",
+          "named": true
+        },
+        {
           "type": "nil_literal",
           "named": true
         },
@@ -559,6 +571,10 @@
           "named": true
         },
         {
+          "type": "multiline_string_literal",
+          "named": true
+        },
+        {
           "type": "nil_literal",
           "named": true
         },
@@ -689,6 +705,10 @@
           },
           {
             "type": "map",
+            "named": true
+          },
+          {
+            "type": "multiline_string_literal",
             "named": true
           },
           {
@@ -922,6 +942,10 @@
         },
         {
           "type": "map",
+          "named": true
+        },
+        {
+          "type": "multiline_string_literal",
           "named": true
         },
         {
@@ -1278,6 +1302,22 @@
     }
   },
   {
+    "type": "multiline_string_literal",
+    "named": true,
+    "fields": {
+      "content": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string_content",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "number",
     "named": true,
     "fields": {}
@@ -1404,6 +1444,10 @@
             "named": true
           },
           {
+            "type": "multiline_string_literal",
+            "named": true
+          },
+          {
             "type": "nil_literal",
             "named": true
           },
@@ -1480,7 +1524,7 @@
       "required": true,
       "types": [
         {
-          "type": "identifier",
+          "type": "identifier_pattern",
           "named": true
         },
         {
@@ -1563,43 +1607,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "for_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "let_binding",
-            "named": true
-          },
-          {
-            "type": "mesh_binding",
-            "named": true
-          },
-          {
-            "type": "param_binding",
-            "named": true
-          },
-          {
-            "type": "play_statement",
-            "named": true
-          },
-          {
-            "type": "print_statement",
-            "named": true
-          },
-          {
-            "type": "var_binding",
-            "named": true
-          },
-          {
-            "type": "while_statement",
+            "type": "statement_group",
             "named": true
           }
         ]
@@ -1729,6 +1737,10 @@
           "named": true
         },
         {
+          "type": "param_binding",
+          "named": true
+        },
+        {
           "type": "play_statement",
           "named": true
         },
@@ -1843,6 +1855,10 @@
           },
           {
             "type": "map",
+            "named": true
+          },
+          {
+            "type": "multiline_string_literal",
             "named": true
           },
           {
@@ -1976,6 +1992,10 @@
         },
         {
           "type": "map",
+          "named": true
+        },
+        {
+          "type": "multiline_string_literal",
           "named": true
         },
         {
@@ -2160,6 +2180,10 @@
   },
   {
     "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "identifier_pattern",
     "named": true
   },
   {

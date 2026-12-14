@@ -106,6 +106,13 @@ const while_statement_rule = ($, body) => seq(
 export default grammar({
   name: "monocurl",
 
+  // Lua-like multiline strings but with at least one equal sign to remove ambiguity
+  externals: $ => [
+    $._multiline_string_start,
+    $._multiline_string_content,
+    $._multiline_string_end
+  ],
+
   extras: $ => [
     /[ \t\r]/,
     $.comment
@@ -289,6 +296,15 @@ export default grammar({
         $.string_content
       )),
       token.immediate('"')
+    ),
+
+    multiline_string_literal: $ => seq(
+      $._multiline_string_start,
+      field("content", alias(
+        $._multiline_string_content,
+        $.string_content
+      )),
+      $._multiline_string_end
     ),
 
     nil_literal: _ => "nil",
@@ -524,6 +540,7 @@ export default grammar({
       $.float_literal,
       $.direction_literal,
       $.string_literal,
+      $.multiline_string_literal,
       $.nil_literal,
 
       $.list,
@@ -563,7 +580,7 @@ export default grammar({
     ),
 
     pattern: $ => choice(
-      $.identifier,
+      alias($.identifier, $.identifier_pattern),
       $.list_pattern
     ),
 
@@ -713,8 +730,14 @@ export default grammar({
     slide_section: $ => seq(
       "slide",
       field("name", $.string_literal),
-      repeat("\n"),
-      field("body", $._toplevel_anim_bound_statement_list),
+      "\n",
+      field("body", alias(
+        seq(
+          repeat("\n"),
+          $._toplevel_anim_bound_statement_list
+        ),
+        $.statement_group
+      ))
     ),
   }
 });
