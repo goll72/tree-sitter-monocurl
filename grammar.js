@@ -126,6 +126,7 @@ export default grammar({
   conflicts: $ => [
     [$.call],
     [$._decl_argument],
+    [$._call_argument_list],
     [$.slide_section],
     [$._toplevel_anim_bound_statement_group]
   ],
@@ -168,31 +169,28 @@ export default grammar({
 
     identifier: _ => token(IDENT),
 
-    _decl_argument: $ => alias(
-      seq(
-        optional(field("ref", "&")),
-        field("name", $.identifier),
+    _decl_argument: $ => seq(
+      optional(field("ref", "&")),
+      field("name", $.identifier),
+      repeat("\n"),
+      optional(seq(
+        "=",
         repeat("\n"),
-        optional(seq(
-          "=",
-          repeat("\n"),
-          field("default", $.expression),
-          repeat("\n")
-        ))
-      ),
-      $.argument
+        field("default", $.expression),
+        repeat("\n")
+      ))
     ),
 
-    argument_list: $ => seq(
+    _decl_argument_list: $ => seq(
       "|",
       repeat("\n"),
       optional(seq(
-        $._decl_argument,
+        alias($._decl_argument, $.argument),
         repeat(seq(
           repeat("\n"),
           ",",
           repeat("\n"),
-          $._decl_argument
+          alias($._decl_argument, $.argument)
         )),
         repeat("\n"),
       )),
@@ -200,7 +198,7 @@ export default grammar({
     ), 
 
     lambda: $ => seq(
-      field("arguments", $.argument_list),
+      field("arguments", alias($._decl_argument_list, $.argument_list)),
       repeat("\n"),
       field("body", choice(
         $.expression,
@@ -338,122 +336,134 @@ export default grammar({
 
     expression: $ => $._assignment_expression,
 
+    assignment: $ => prec.right(PREC.ASSIGNMENT, seq(
+      field("left", $._append_expression),
+      field("operator", alias(choice("=", ".="), $.assignment_op)),
+      repeat("\n"),
+      field("right", $._assignment_expression)
+    )),
+
     _assignment_expression: $ => choice(
-      prec.right(PREC.ASSIGNMENT, alias(
-        seq(
-          field("left", $._append_expression),
-          field("operator", alias(choice("=", ".="), $.assignment_op)),
-          repeat("\n"),
-          field("right", $._assignment_expression)
-        ),
-        $.assignment
-      )),
+      $.assignment,
       $._append_expression
     ),
 
+    _append_binary:$ => prec.left(PREC.APPEND, seq(
+      field("left", $._append_expression),
+      field("operator", alias("..", $.append_op)),
+      field("right", $._or_expression)
+    )),
+
     _append_expression: $ => choice(
-      prec.left(PREC.APPEND, alias(
-        seq(
-          field("left", $._append_expression),
-          field("operator", alias("..", $.append_op)),
-          field("right", $._or_expression)
-        ),
+      alias(
+        $._append_binary,
         $.binary
-      )),
+      ),
       $._or_expression
     ),
 
+    _or_binary: $ => prec.left(PREC.OR, seq(
+      field("left", $._or_expression),
+      field("operator", alias("or", $.logical_op)),
+      repeat("\n"),
+      field("right", $._and_expression)
+    )),
+
     _or_expression: $ => choice(
-      prec.left(PREC.OR, alias(
-        seq(
-          field("left", $._or_expression),
-          field("operator", alias("or", $.logical_op)),
-          repeat("\n"),
-          field("right", $._and_expression)
-        ),
+      alias(
+        $._or_binary,
         $.binary
-      )),
+      ),
       $._and_expression
     ),
 
+    _and_binary: $ => prec.left(PREC.AND, seq(
+      field("left", $._and_expression),
+      field("operator", alias("and", $.logical_op)),
+      repeat("\n"),
+      field("right", $._comparison_expression)
+    )),
+
     _and_expression: $ => choice(
-      prec.left(PREC.AND, alias(
-        seq(
-          field("left", $._and_expression),
-          field("operator", alias("and", $.logical_op)),
-          repeat("\n"),
-          field("right", $._comparison_expression)
-        ),
+      alias(
+        $._and_binary,
         $.binary
-      )),
+      ),
       $._comparison_expression
     ),
 
+    _comparison_binary: $ => prec.left(PREC.COMPARISON, seq(
+      field("left", $._comparison_expression),
+      field(
+        "operator",
+        alias(
+          choice("==", "!=", "<", "<=", ">", ">=", "in"),
+          $.comparison_op
+        )
+      ),
+      repeat("\n"),
+      field("right", $._additive_expression)
+    )),
+
     _comparison_expression: $ => choice(
-      prec.left(PREC.COMPARISON, alias(
-        seq(
-          field("left", $._comparison_expression),
-          field(
-            "operator",
-            alias(
-              choice("==", "!=", "<", "<=", ">", ">=", "in"),
-              $.comparison_op
-            )
-          ),
-          repeat("\n"),
-          field("right", $._additive_expression)
-        ),
+      alias(
+        $._comparison_binary,
         $.binary
-      )),
+      ),
       $._additive_expression
     ),
 
+    _additive_binary: $ => prec.left(PREC.ADDITIVE, seq(
+      field("left", $._additive_expression),
+      field("operator", alias(choice("+", "-"), $.arithmetic_op)),
+      repeat("\n"),
+      field("right", $._multiplicative_expression)
+    )),
+
     _additive_expression: $ => choice(
-      prec.left(PREC.ADDITIVE, alias(
-        seq(
-          field("left", $._additive_expression),
-          field("operator", alias(choice("+", "-"), $.arithmetic_op)),
-          repeat("\n"),
-          field("right", $._multiplicative_expression)
-        ),
+      alias(
+        $._additive_binary,
         $.binary
-      )),
+      ),
       $._multiplicative_expression
     ),
 
+    _multiplicative_binary: $ => prec.left(PREC.MULTIPLICATIVE, seq(
+      field("left", $._multiplicative_expression),
+      field("operator", alias(choice("*", "/", "//"), $.arithmetic_op)),
+      field("right", $._unary_expression)
+    )),
+
     _multiplicative_expression: $ => choice(
-      prec.left(PREC.MULTIPLICATIVE, alias(
-        seq(
-          field("left", $._multiplicative_expression),
-          field("operator", alias(choice("*", "/", "//"), $.arithmetic_op)),
-          field("right", $._unary_expression)
-        ),
+      alias(
+        $._multiplicative_binary,
         $.binary
-      )),
+      ),
       $._unary_expression
     ),
 
-    _unary_expression: $ => choice(
-      prec(PREC.UNARY, alias(
-        seq(
-          field("operator", choice(
-            alias("-", $.arithmetic_op),
-            alias("not", $.logical_op)
-          )),
-          field("argument", $._unary_expression)
-        ),
-        $.unary
+    _unary: $ => prec(PREC.UNARY, seq(
+      field("operator", choice(
+        alias("-", $.arithmetic_op),
+        alias("not", $.logical_op)
       )),
+      field("argument", $._unary_expression)
+    )),
+
+    _unary_expression: $ => choice(
+      alias($._unary, $.unary),
       $._power_expression
     ),
 
+    _power_binary: $ => prec.right(PREC.POWER, seq(
+      field("left", $._postfix_expression),
+      field("operator", alias("^", $.arithmetic_op)),
+      field("right", $._unary_expression)
+    )),
+
     _power_expression: $ => choice(
       prec.right(PREC.POWER, alias(
-        seq(
-          field("left", $._postfix_expression),
-          field("operator", alias("^", $.arithmetic_op)),
-          field("right", $._unary_expression)
-        ),
+        $._power_binary,
         $.binary
       )),
       $._postfix_expression
@@ -467,36 +477,32 @@ export default grammar({
       $.access
     ),
 
-    _call_argument: $ => alias(
-      seq(
-        optional(seq(
-          field("label", $.identifier),
-          ":"
-        )),
-        field("value", $.expression)
-      ),
-      $.argument
+    native_marker: _ => "__monocurl__native__",
+
+    _call_argument: $ => seq(
+      optional(seq(
+        field("label", $.identifier),
+        ":"
+      )),
+      field("value", $.expression)
     ),
 
-    native_marker: _ => "__monocurl__native__",
+    _call_argument_list: $ => seq(
+      repeat("\n"),
+      alias($._call_argument, $.argument),
+      repeat(seq(
+        repeat("\n"),
+        ",",
+        repeat("\n"),
+        alias($._call_argument, $.argument)
+      ))
+    ),
 
     call: $ => prec.left(PREC.POSTFIX, seq(
       optional($.native_marker),
       field("function", $._postfix_expression),
       "(",
-      field(
-        "arguments",
-        optional(seq(
-          repeat("\n"),
-          $._call_argument,
-          repeat(seq(
-            repeat("\n"),
-            ",",
-            repeat("\n"),
-            $._call_argument
-          ))
-        ))
-      ),
+      field("arguments", optional(alias($._call_argument_list, $.argument_list))),
       repeat("\n"),
       ")"
     )),
@@ -505,18 +511,7 @@ export default grammar({
       field("operator", $.identifier),
       "{",
       repeat("\n"),
-      field(
-        "arguments",
-        optional(seq(
-          $._call_argument,
-          repeat("\n"),
-          repeat(seq(
-            ",",
-            repeat("\n"),
-            $._call_argument
-          ))
-        ))
-      ),
+      field("arguments", optional(alias($._call_argument_list, $.argument_list))),
       // NOTE: Monocurl's parser doesn't accept a newline here
       "}",
       repeat("\n"),
