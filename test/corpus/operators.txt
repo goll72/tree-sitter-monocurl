@@ -43,24 +43,33 @@ mesh markers = [
       (operator
         (lambda
           arguments: (argument_list
-            name: (argument)
-            name: (argument))
+            (argument
+              name: (identifier))
+            (argument
+              name: (identifier)))
           body: (expression
             (operator_call
               operator: (identifier)
-              value: (argument
-                (operator_call
-                  operator: (identifier)
-                  value: (argument
-                    (float_literal
-                      value: (number)))
-                  target: (identifier)))
+              arguments: (argument_list
+                (argument
+                  value: (expression
+                    (operator_call
+                      operator: (identifier)
+                      arguments: (argument_list
+                        (argument
+                          value: (expression
+                            (float_literal
+                              value: (number)))))
+                      target: (identifier)))))
               target: (operator_call
                 operator: (identifier)
-                value: (argument
-                  (identifier))
-                value: (argument
-                  (int_literal))
+                arguments: (argument_list
+                  (argument
+                    value: (expression
+                      (identifier)))
+                  (argument
+                    value: (expression
+                      (int_literal))))
                 target: (identifier))))))))
   (mesh_binding
     name: (identifier)
@@ -69,35 +78,47 @@ mesh markers = [
         (expression
           (operator_call
             operator: (identifier)
-            value: (argument
-              (direction_literal
-                magnitude: (number)
-                direction: (direction)))
+            arguments: (argument_list
+              (argument
+                value: (expression
+                  (direction_literal
+                    magnitude: (number)
+                    direction: (direction)))))
             target: (operator_call
               operator: (identifier)
-              value: (argument
-                (identifier))
+              arguments: (argument_list
+                (argument
+                  value: (expression
+                    (identifier))))
               target: (call
                 function: (identifier)
-                value: (argument
-                  (float_literal
-                    value: (number)))))))
+                arguments: (argument_list
+                  (argument
+                    value: (expression
+                      (float_literal
+                        value: (number)))))))))
         (expression
           (operator_call
             operator: (identifier)
-            value: (argument
-              (direction_literal
-                magnitude: (number)
-                direction: (direction)))
+            arguments: (argument_list
+              (argument
+                value: (expression
+                  (direction_literal
+                    magnitude: (number)
+                    direction: (direction)))))
             target: (operator_call
               operator: (identifier)
-              value: (argument
-                (identifier))
+              arguments: (argument_list
+                (argument
+                  value: (expression
+                    (identifier))))
               target: (call
                 function: (identifier)
-                value: (argument
-                  (float_literal
-                    value: (number)))))))))))
+                arguments: (argument_list
+                  (argument
+                    value: (expression
+                      (float_literal
+                        value: (number)))))))))))))
 ===
 dot_binary_operator
 ===
@@ -166,8 +187,10 @@ slide "2"
     value: (expression
       (call
         function: (identifier)
-        value: (argument
-          (int_literal)))))
+        arguments: (argument_list
+          (argument
+            value: (expression
+              (int_literal)))))))
   (param_binding
     name: (identifier)
     value: (expression
@@ -196,15 +219,16 @@ slide "2"
         value: (expression
           (call
             function: (identifier)
-            value: (argument
-              (int_literal)))))
+            arguments: (argument_list
+              (argument
+                value: (expression
+                  (int_literal)))))))
       (if_statement
         condition: (expression
-          left: (binary
-            (int_literal))
-          operator: (comparison_op)
-          right: (binary
-            (int_literal)))
+          (binary
+            left: (int_literal)
+            operator: (comparison_op)
+            right: (int_literal)))
         consequence: (statement_group
           (let_binding
             name: (pattern
@@ -221,26 +245,32 @@ slide "2"
             value: (expression
               (call
                 function: (identifier)
-                value: (argument
-                  (int_literal)))))))
+                arguments: (argument_list
+                  (argument
+                    value: (expression
+                      (int_literal)))))))))
       (let_binding
         name: (pattern
           (identifier_pattern))
         value: (expression
           (call
             function: (identifier)
-            value: (argument
-              (multiline_string_literal
-                content: (string_content))))))
+            arguments: (argument_list
+              (argument
+                value: (expression
+                  (multiline_string_literal
+                    content: (string_content))))))))
       (let_binding
         name: (pattern
           (identifier_pattern))
         value: (expression
           (call
             function: (identifier)
-            value: (argument
-              (multiline_string_literal
-                content: (string_content))))))
+            arguments: (argument_list
+              (argument
+                value: (expression
+                  (multiline_string_literal
+                    content: (string_content))))))))
       (let_binding
         name: (pattern
           (identifier_pattern))

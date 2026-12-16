@@ -29,10 +29,11 @@ print $ t
     value: (expression
       (call
         function: (identifier)
-        label: (argument)
-        arguments: (argument)
-        value: (argument
-          (int_literal)))))
+        arguments: (argument_list
+          (argument
+            label: (identifier)
+            value: (expression
+              (int_literal)))))))
   (print_statement
     value: (expression
       (access
@@ -53,20 +54,17 @@ print $ t
         (expression
           (int_literal)))))
   (expression
-    left: (assignment
-      (identifier))
-    operator: (assignment_op)
-    right: (assignment
-      left: (binary
-        (identifier))
-      operator: (append_op)
+    (assignment
+      left: (identifier)
+      operator: (assignment_op)
       right: (binary
-        (expression
-          left: (assignment
-            (identifier))
-          operator: (assignment_op)
-          right: (assignment
-            (int_literal))))))
+        left: (identifier)
+        operator: (append_op)
+        right: (expression
+          (assignment
+            left: (identifier)
+            operator: (assignment_op)
+            right: (int_literal))))))
   (param_binding
     name: (identifier)
     value: (expression

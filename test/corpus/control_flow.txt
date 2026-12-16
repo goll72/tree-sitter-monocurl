@@ -16,22 +16,19 @@ slide "test"
     body: (statement_group
       (while_statement
         condition: (expression
-          left: (binary
-            (identifier))
-          operator: (comparison_op)
-          right: (binary
-            (int_literal)))
+          (binary
+            left: (identifier)
+            operator: (comparison_op)
+            right: (int_literal)))
         body: (statement_group
           (expression
-            left: (assignment
-              (identifier))
-            operator: (assignment_op)
-            right: (assignment
-              left: (binary
-                (identifier))
-              operator: (arithmetic_op)
+            (assignment
+              left: (identifier)
+              operator: (assignment_op)
               right: (binary
-                (int_literal)))))))))
+                left: (identifier)
+                operator: (arithmetic_op)
+                right: (int_literal)))))))))
 ===
 for_loop
 ===
@@ -53,9 +50,11 @@ slide "x"
         value: (expression
           (call
             function: (identifier)
-            value: (argument
-              (float_literal
-                value: (number))))))
+            arguments: (argument_list
+              (argument
+                value: (expression
+                  (float_literal
+                    value: (number))))))))
       (for_statement
         pattern: (pattern
           (identifier_pattern))
@@ -66,9 +65,11 @@ slide "x"
             value: (expression
               (call
                 function: (identifier)
-                value: (argument
-                  (float_literal
-                    value: (number)))))))))))
+                arguments: (argument_list
+                  (argument
+                    value: (expression
+                      (float_literal
+                        value: (number)))))))))))))
 ===
 complex_control_flow
 ===
@@ -151,26 +152,25 @@ slide "ok"
                 value: (expression
                   (call
                     function: (identifier)
-                    value: (argument
-                      (int_literal)))))))))
+                    arguments: (argument_list
+                      (argument
+                        value: (expression
+                          (int_literal)))))))))))
       (while_statement
         condition: (expression
-          left: (binary
-            (identifier))
-          operator: (comparison_op)
-          right: (binary
-            (int_literal)))
+          (binary
+            left: (identifier)
+            operator: (comparison_op)
+            right: (int_literal)))
         body: (statement_group
           (expression
-            left: (assignment
-              (identifier))
-            operator: (assignment_op)
-            right: (assignment
-              left: (binary
-                (identifier))
-              operator: (arithmetic_op)
+            (assignment
+              left: (identifier)
+              operator: (assignment_op)
               right: (binary
-                (int_literal))))))
+                left: (identifier)
+                operator: (arithmetic_op)
+                right: (int_literal))))))
       (let_binding
         name: (pattern
           (identifier_pattern))
@@ -193,13 +193,12 @@ slide "ok"
             value: (expression
               (identifier)))))
       (expression
-        left: (assignment
-          (identifier))
-        operator: (assignment_op)
-        right: (assignment
-          operator: (arithmetic_op)
-          argument: (unary
-            (int_literal))))
+        (assignment
+          left: (identifier)
+          operator: (assignment_op)
+          right: (unary
+            operator: (arithmetic_op)
+            argument: (int_literal))))
       (let_binding
         name: (pattern
           (list_pattern))
@@ -208,22 +207,19 @@ slide "ok"
       (comment)
       (if_statement
         condition: (expression
-          left: (binary
-            (int_literal))
-          operator: (comparison_op)
-          right: (binary
-            (int_literal)))
+          (binary
+            left: (int_literal)
+            operator: (comparison_op)
+            right: (int_literal)))
         consequence: (statement_group
           (expression
-            left: (assignment
-              (identifier))
-            operator: (assignment_op)
-            right: (assignment
-              left: (binary
-                (identifier))
-              operator: (arithmetic_op)
+            (assignment
+              left: (identifier)
+              operator: (assignment_op)
               right: (binary
-                (int_literal))))))
+                left: (identifier)
+                operator: (arithmetic_op)
+                right: (int_literal))))))
       (print_statement
         value: (expression
           (identifier)))

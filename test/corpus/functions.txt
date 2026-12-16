@@ -40,10 +40,10 @@ j(12, 1)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument)
-          (argument)
-          default: (argument
-            (int_literal)))
+          (argument
+            name: (identifier)
+            default: (expression
+              (int_literal))))
         body: (statement_group
           (return_statement
             value: (expression
@@ -54,11 +54,10 @@ j(12, 1)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument)
-          (argument)
-          (argument)
-          default: (argument
-            (int_literal)))
+          (argument
+            name: (identifier)
+            default: (expression
+              (int_literal))))
         body: (statement_group
           (return_statement
             value: (expression
@@ -69,11 +68,10 @@ j(12, 1)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument)
-          (argument)
-          (argument)
-          default: (argument
-            (int_literal)))
+          (argument
+            name: (identifier)
+            default: (expression
+              (int_literal))))
         body: (statement_group
           (return_statement
             value: (expression
@@ -84,8 +82,10 @@ j(12, 1)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument)
-          name: (argument))
+          (argument
+            name: (identifier))
+          (argument
+            name: (identifier)))
         body: (statement_group
           (return_statement
             value: (expression
@@ -96,15 +96,14 @@ j(12, 1)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument)
-          (argument)
-          (argument)
-          default: (argument
-            (int_literal))
-          name: (argument)
-          (argument)
-          default: (argument
-            (int_literal)))
+          (argument
+            name: (identifier)
+            default: (expression
+              (int_literal)))
+          (argument
+            name: (identifier)
+            default: (expression
+              (int_literal))))
         body: (statement_group
           (return_statement
             value: (expression
@@ -112,15 +111,20 @@ j(12, 1)
   (expression
     (call
       function: (identifier)
-      value: (argument
-        (int_literal))))
+      arguments: (argument_list
+        (argument
+          value: (expression
+            (int_literal))))))
   (expression
     (call
       function: (identifier)
-      value: (argument
-        (int_literal))
-      value: (argument
-        (int_literal)))))
+      arguments: (argument_list
+        (argument
+          value: (expression
+            (int_literal)))
+        (argument
+          value: (expression
+            (int_literal)))))))
 ===
 lambda_default_argument
 ===
@@ -154,38 +158,37 @@ print f(0)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument)
-          (argument)
-          default: (argument
-            left: (assignment
-              (subscript
-                value: (identifier)
-                index: (expression
-                  (int_literal))))
-            operator: (assignment_op)
-            right: (assignment
-              left: (binary
-                (subscript
+          (argument
+            name: (identifier)
+            default: (expression
+              (assignment
+                left: (subscript
                   value: (identifier)
                   index: (expression
-                    (int_literal))))
-              operator: (arithmetic_op)
-              right: (binary
-                (int_literal)))))
+                    (int_literal)))
+                operator: (assignment_op)
+                right: (binary
+                  left: (subscript
+                    value: (identifier)
+                    index: (expression
+                      (int_literal)))
+                  operator: (arithmetic_op)
+                  right: (int_literal))))))
         body: (statement_group
           (return_statement
             value: (expression
-              left: (binary
-                (identifier))
-              operator: (arithmetic_op)
-              right: (binary
-                (identifier))))))))
+              (binary
+                left: (identifier)
+                operator: (arithmetic_op)
+                right: (identifier))))))))
   (print_statement
     value: (expression
       (call
         function: (identifier)
-        value: (argument
-          (int_literal))))))
+        arguments: (argument_list
+          (argument
+            value: (expression
+              (int_literal))))))))
 ===
 native_function_call
 ===
@@ -203,13 +206,13 @@ __monocurl__native__ f()
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument))
+          (argument
+            name: (identifier)))
         body: (expression
-          left: (binary
-            (identifier))
-          operator: (arithmetic_op)
-          right: (binary
-            (int_literal))))))
+          (binary
+            left: (identifier)
+            operator: (arithmetic_op)
+            right: (int_literal))))))
   (expression
     (call
       (native_marker)
@@ -234,7 +237,8 @@ print f(0)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument))
+          (argument
+            name: (identifier)))
         body: (statement_group
           (dot_statement
             value: (expression
@@ -243,8 +247,10 @@ print f(0)
     value: (expression
       (call
         function: (identifier)
-        value: (argument
-          (int_literal))))))
+        arguments: (argument_list
+          (argument
+            value: (expression
+              (int_literal))))))))
 
 ===
 lambda_returning_block_expression
@@ -262,7 +268,8 @@ print f(0)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument))
+          (argument
+            name: (identifier)))
         body: (expression
           (block
             body: (statement_group
@@ -273,8 +280,10 @@ print f(0)
     value: (expression
       (call
         function: (identifier)
-        value: (argument
-          (int_literal))))))
+        arguments: (argument_list
+          (argument
+            value: (expression
+              (int_literal))))))))
 
 ===
 lambda_returning_anim_expression
@@ -292,7 +301,8 @@ print f(0)
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument))
+          (argument
+            name: (identifier)))
         body: (expression
           (anim
             body: (statement_group
@@ -300,12 +310,16 @@ print f(0)
                 value: (expression
                   (call
                     function: (identifier)
-                    value: (argument
-                      (int_literal)))))))))))
+                    arguments: (argument_list
+                      (argument
+                        value: (expression
+                          (int_literal)))))))))))))
   (print_statement
     value: (expression
       (call
         function: (identifier)
-        value: (argument
-          (int_literal))))))
+        arguments: (argument_list
+          (argument
+            value: (expression
+              (int_literal))))))))
 

@@ -49,9 +49,11 @@ slide "x"
         value: (expression
           (call
             function: (identifier)
-            value: (argument
-              (float_literal
-                value: (number))))))
+            arguments: (argument_list
+              (argument
+                value: (expression
+                  (float_literal
+                    value: (number))))))))
       (for_statement
         pattern: (pattern
           (identifier_pattern))
@@ -62,7 +64,9 @@ slide "x"
             value: (expression
               (call
                 function: (identifier)
-                value: (argument
-                  (float_literal
-                    value: (number)))))))))))
+                arguments: (argument_list
+                  (argument
+                    value: (expression
+                      (float_literal
+                        value: (number)))))))))))))
 

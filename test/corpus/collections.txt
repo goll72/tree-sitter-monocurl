@@ -173,14 +173,13 @@ print x
         (expression
           (int_literal)))))
   (expression
-    left: (assignment
-      (subscript
+    (assignment
+      left: (subscript
         value: (identifier)
         index: (expression
-          (int_literal))))
-    operator: (assignment_op)
-    right: (assignment
-      (int_literal)))
+          (int_literal)))
+      operator: (assignment_op)
+      right: (int_literal)))
   (print_statement
     value: (expression
       (identifier))))

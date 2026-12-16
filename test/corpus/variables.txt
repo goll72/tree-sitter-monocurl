@@ -46,15 +46,19 @@ print type_of(1.0)
     value: (expression
       (call
         function: (identifier)
-        value: (argument
-          (int_literal)))))
+        arguments: (argument_list
+          (argument
+            value: (expression
+              (int_literal)))))))
   (print_statement
     value: (expression
       (call
         function: (identifier)
-        value: (argument
-          (float_literal
-            value: (number)))))))
+        arguments: (argument_list
+          (argument
+            value: (expression
+              (float_literal
+                value: (number)))))))))
 ===
 weird_let_assignment
 ===

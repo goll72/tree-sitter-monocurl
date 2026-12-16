@@ -17,8 +17,9 @@
   (#match? @function.method "^[a-z_]"))
 
 (call
-  arguments: (argument
-    label: (identifier) @label))
+  arguments: (argument_list
+    (argument
+      label: (identifier) @label)))
 
 (lambda
   arguments: (argument_list

@@ -22,30 +22,35 @@ f(
     value: (expression
       (lambda
         arguments: (argument_list
-          name: (argument)
-          name: (argument)
-          name: (argument))
+          (argument
+            name: (identifier))
+          (argument
+            name: (identifier))
+          (argument
+            name: (identifier)))
         body: (statement_group
           (return_statement
             value: (expression
-              left: (binary
-                (identifier))
-              operator: (arithmetic_op)
-              right: (binary
-                left: (binary
-                  (identifier))
+              (binary
+                left: (identifier)
                 operator: (arithmetic_op)
                 right: (binary
-                  (identifier)))))))))
+                  left: (identifier)
+                  operator: (arithmetic_op)
+                  right: (identifier)))))))))
   (expression
     (call
       function: (identifier)
-      value: (argument
-        (int_literal))
-      value: (argument
-        (int_literal))
-      value: (argument
-        (int_literal)))))
+      arguments: (argument_list
+        (argument
+          value: (expression
+            (int_literal)))
+        (argument
+          value: (expression
+            (int_literal)))
+        (argument
+          value: (expression
+            (int_literal)))))))
 ===
 multiline_parenthesized_expression
 ===
@@ -69,22 +74,18 @@ print b
       (identifier_pattern))
     value: (expression
       (expression
-        left: (binary
-          (int_literal))
-        operator: (arithmetic_op)
-        (binary)
-        right: (binary
-          (int_literal)))))
+        (binary
+          left: (int_literal)
+          operator: (arithmetic_op)
+          right: (int_literal)))))
   (let_binding
     name: (pattern
       (identifier_pattern))
     value: (expression
-      left: (binary
-        (int_literal))
-      operator: (arithmetic_op)
-      (binary)
-      right: (binary
-        (int_literal))))
+      (binary
+        left: (int_literal)
+        operator: (arithmetic_op)
+        right: (int_literal))))
   (print_statement
     value: (expression
       (identifier)))
