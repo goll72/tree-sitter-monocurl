@@ -7,7 +7,7 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const IDENT = /[a-zA-Z_][a-zA-Z0-9_]*/;
+const IDENT = /[\p{Alphabetic}_][\p{Alphabetic}\p{Number}_]*/;
 const DELIM = /\n|;/;
 
 const PREC = {
