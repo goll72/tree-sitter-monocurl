@@ -14,35 +14,15 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
           },
           {
             "type": "anim",
-            "named": true
-          },
-          {
-            "type": "assignment",
-            "named": true
-          },
-          {
-            "type": "binary",
             "named": true
           },
           {
@@ -102,6 +82,10 @@
             "named": true
           },
           {
+            "type": "parenthesized",
+            "named": true
+          },
+          {
             "type": "reference",
             "named": true
           },
@@ -115,10 +99,6 @@
           },
           {
             "type": "subscript",
-            "named": true
-          },
-          {
-            "type": "unary",
             "named": true
           }
         ]
@@ -146,21 +126,9 @@
     "named": true,
     "fields": {
       "default": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -231,6 +199,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -286,21 +258,9 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -371,6 +331,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -417,21 +381,9 @@
     "named": true,
     "fields": {
       "left": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -502,6 +454,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -537,21 +493,9 @@
         ]
       },
       "right": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -622,6 +566,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -653,21 +601,9 @@
     "named": true,
     "fields": {
       "left": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -738,6 +674,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -785,21 +725,9 @@
         ]
       },
       "right": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -870,6 +798,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -927,35 +859,15 @@
         ]
       },
       "function": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
           },
           {
             "type": "anim",
-            "named": true
-          },
-          {
-            "type": "assignment",
-            "named": true
-          },
-          {
-            "type": "binary",
             "named": true
           },
           {
@@ -1015,6 +927,10 @@
             "named": true
           },
           {
+            "type": "parenthesized",
+            "named": true
+          },
+          {
             "type": "reference",
             "named": true
           },
@@ -1028,10 +944,6 @@
           },
           {
             "type": "subscript",
-            "named": true
-          },
-          {
-            "type": "unary",
             "named": true
           }
         ]
@@ -1079,21 +991,9 @@
     "named": true,
     "fields": {
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -1164,6 +1064,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -1231,21 +1135,9 @@
         ]
       },
       "iterable": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -1316,6 +1208,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -1371,21 +1267,9 @@
         ]
       },
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -1456,6 +1340,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -1548,21 +1436,9 @@
         ]
       },
       "body": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -1633,6 +1509,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -1678,21 +1558,9 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -1763,6 +1631,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -1870,6 +1742,10 @@
           "named": true
         },
         {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
           "type": "reference",
           "named": true
         },
@@ -1927,21 +1803,9 @@
     "named": true,
     "fields": {
       "key": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -2012,6 +1876,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -2037,21 +1905,9 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -2122,6 +1978,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -2163,21 +2023,9 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -2248,6 +2096,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -2330,21 +2182,115 @@
         ]
       },
       "target": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "\n",
-            "named": false
+            "type": "access",
+            "named": true
           },
           {
-            "type": "(",
-            "named": false
+            "type": "anim",
+            "named": true
           },
           {
-            "type": ")",
-            "named": false
+            "type": "block",
+            "named": true
           },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "direction_literal",
+            "named": true
+          },
+          {
+            "type": "float_literal",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "imaginary_literal",
+            "named": true
+          },
+          {
+            "type": "int_literal",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "map",
+            "named": true
+          },
+          {
+            "type": "multiline_string_literal",
+            "named": true
+          },
+          {
+            "type": "nil_literal",
+            "named": true
+          },
+          {
+            "type": "operator",
+            "named": true
+          },
+          {
+            "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
+            "named": true
+          },
+          {
+            "type": "reference",
+            "named": true
+          },
+          {
+            "type": "stateful_reference",
+            "named": true
+          },
+          {
+            "type": "string_literal",
+            "named": true
+          },
+          {
+            "type": "subscript",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "param_binding",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
           {
             "type": "access",
             "named": true
@@ -2415,6 +2361,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -2442,129 +2392,110 @@
     }
   },
   {
-    "type": "param_binding",
+    "type": "parenthesized",
     "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
-          {
-            "type": "access",
-            "named": true
-          },
-          {
-            "type": "anim",
-            "named": true
-          },
-          {
-            "type": "assignment",
-            "named": true
-          },
-          {
-            "type": "binary",
-            "named": true
-          },
-          {
-            "type": "block",
-            "named": true
-          },
-          {
-            "type": "call",
-            "named": true
-          },
-          {
-            "type": "direction_literal",
-            "named": true
-          },
-          {
-            "type": "float_literal",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "imaginary_literal",
-            "named": true
-          },
-          {
-            "type": "int_literal",
-            "named": true
-          },
-          {
-            "type": "lambda",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "map",
-            "named": true
-          },
-          {
-            "type": "multiline_string_literal",
-            "named": true
-          },
-          {
-            "type": "nil_literal",
-            "named": true
-          },
-          {
-            "type": "operator",
-            "named": true
-          },
-          {
-            "type": "operator_call",
-            "named": true
-          },
-          {
-            "type": "reference",
-            "named": true
-          },
-          {
-            "type": "stateful_reference",
-            "named": true
-          },
-          {
-            "type": "string_literal",
-            "named": true
-          },
-          {
-            "type": "subscript",
-            "named": true
-          },
-          {
-            "type": "unary",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "access",
+          "named": true
+        },
+        {
+          "type": "anim",
+          "named": true
+        },
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "binary",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "direction_literal",
+          "named": true
+        },
+        {
+          "type": "float_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "imaginary_literal",
+          "named": true
+        },
+        {
+          "type": "int_literal",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "list",
+          "named": true
+        },
+        {
+          "type": "map",
+          "named": true
+        },
+        {
+          "type": "multiline_string_literal",
+          "named": true
+        },
+        {
+          "type": "nil_literal",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "operator_call",
+          "named": true
+        },
+        {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
+          "type": "reference",
+          "named": true
+        },
+        {
+          "type": "stateful_reference",
+          "named": true
+        },
+        {
+          "type": "string_literal",
+          "named": true
+        },
+        {
+          "type": "subscript",
+          "named": true
+        },
+        {
+          "type": "unary",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2591,21 +2522,9 @@
     "named": true,
     "fields": {
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -2676,6 +2595,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -2707,21 +2630,9 @@
     "named": true,
     "fields": {
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -2792,6 +2703,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -2839,21 +2754,9 @@
     "named": true,
     "fields": {
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -2924,6 +2827,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -3079,6 +2986,10 @@
         },
         {
           "type": "param_binding",
+          "named": true
+        },
+        {
+          "type": "parenthesized",
           "named": true
         },
         {
@@ -3249,6 +3160,10 @@
           "named": true
         },
         {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
           "type": "play_statement",
           "named": true
         },
@@ -3312,21 +3227,9 @@
     "named": true,
     "fields": {
       "index": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -3397,6 +3300,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -3422,35 +3329,15 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
           },
           {
             "type": "anim",
-            "named": true
-          },
-          {
-            "type": "assignment",
-            "named": true
-          },
-          {
-            "type": "binary",
             "named": true
           },
           {
@@ -3507,6 +3394,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -3524,10 +3415,6 @@
           {
             "type": "subscript",
             "named": true
-          },
-          {
-            "type": "unary",
-            "named": true
           }
         ]
       }
@@ -3538,21 +3425,9 @@
     "named": true,
     "fields": {
       "argument": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -3623,6 +3498,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -3678,21 +3557,9 @@
         ]
       },
       "value": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -3763,6 +3630,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {
@@ -3804,21 +3675,9 @@
         ]
       },
       "condition": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "\n",
-            "named": false
-          },
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
           {
             "type": "access",
             "named": true
@@ -3889,6 +3748,10 @@
           },
           {
             "type": "operator_call",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
             "named": true
           },
           {

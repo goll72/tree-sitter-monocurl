@@ -345,8 +345,6 @@ export default grammar({
       field("body", alias($._anim_bound_statement_group, $.statement_group)),
     ),
 
-    expression: $ => $._expression,
-
     // Flat expression grammar - single hidden _expression choice replaces the precedence ladder
     _expression: $ => choice(
       $.assignment,
@@ -502,6 +500,14 @@ export default grammar({
       field("name", $.identifier)
     ),
 
+    parenthesized: $ => seq(
+      "(",
+      repeat("\n"),
+      $._expression,
+      repeat("\n"),
+      ")"
+    ), 
+
     _primary_expression: $ => choice(
       $.identifier,
       $.reference,
@@ -524,13 +530,7 @@ export default grammar({
       $.block,
       $.anim,
 
-      seq(
-        "(",
-        repeat("\n"),
-        $._expression,
-        repeat("\n"),
-        ")"
-      )
+      $.parenthesized
     ),
 
     list_pattern: $ => seq(

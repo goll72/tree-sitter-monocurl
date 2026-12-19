@@ -52,10 +52,11 @@ print $ t
     right: (binary
       left: (identifier)
       operator: (append_op)
-      right: (assignment
-        left: (identifier)
-        operator: (assignment_op)
-        right: (int_literal))))
+      right: (parenthesized
+        (assignment
+          left: (identifier)
+          operator: (assignment_op)
+          right: (int_literal)))))
   (param_binding
     name: (identifier)
     value: (int_literal))
