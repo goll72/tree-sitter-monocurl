@@ -16,23 +16,18 @@ print u
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (anim
-        body: (statement_group
-          (play_statement
-            value: (expression
-              (call
-                function: (identifier)
-                arguments: (argument_list
-                  (argument
-                    value: (expression
-                      (int_literal)))))))
-          (print_statement
-            value: (expression
-              (int_literal)))))))
+    value: (anim
+      body: (statement_group
+        (play_statement
+          value: (call
+            function: (identifier)
+            arguments: (argument_list
+              (argument
+                value: (int_literal)))))
+        (print_statement
+          value: (int_literal)))))
   (print_statement
-    value: (expression
-      (identifier))))
+    value: (identifier)))
 
 ===
 anim_with_single_expression
@@ -49,18 +44,13 @@ print u
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (anim
-        body: (statement_group
-          (play_statement
-            value: (expression
-              (call
-                function: (identifier)
-                arguments: (argument_list
-                  (argument
-                    value: (expression
-                      (int_literal)))))))))))
+    value: (anim
+      body: (statement_group
+        (play_statement
+          value: (call
+            function: (identifier)
+            arguments: (argument_list
+              (argument
+                value: (int_literal))))))))
   (print_statement
-    value: (expression
-      (identifier))))
-
+    value: (identifier)))

@@ -14,10 +14,7 @@ slide "test"
     name: (string_literal
       content: (string_content))
     body: (statement_group
-      (expression
-        (block
-          body: (statement_group
-            (dot_statement
-              value: (expression
-                (int_literal)))))))))
-
+      (block
+        body: (statement_group
+          (dot_statement
+            value: (int_literal)))))))

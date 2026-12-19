@@ -19,38 +19,33 @@ f(
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier))
-          (argument
-            name: (identifier))
-          (argument
-            name: (identifier)))
-        body: (statement_group
-          (return_statement
-            value: (expression
-              (binary
-                left: (identifier)
-                operator: (arithmetic_op)
-                right: (binary
-                  left: (identifier)
-                  operator: (arithmetic_op)
-                  right: (identifier)))))))))
-  (expression
-    (call
-      function: (identifier)
+    value: (lambda
       arguments: (argument_list
         (argument
-          value: (expression
-            (int_literal)))
+          name: (identifier))
         (argument
-          value: (expression
-            (int_literal)))
+          name: (identifier))
         (argument
-          value: (expression
-            (int_literal)))))))
+          name: (identifier)))
+      body: (statement_group
+        (return_statement
+          value: (binary
+            left: (identifier)
+            operator: (arithmetic_op)
+            right: (binary
+              left: (identifier)
+              operator: (arithmetic_op)
+              right: (identifier)))))))
+  (call
+    function: (identifier)
+    arguments: (argument_list
+      (argument
+        value: (int_literal))
+      (argument
+        value: (int_literal))
+      (argument
+        value: (int_literal)))))
+
 ===
 multiline_parenthesized_expression
 ===
@@ -72,24 +67,18 @@ print b
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (expression
-        (binary
-          left: (int_literal)
-          operator: (arithmetic_op)
-          right: (int_literal)))))
+    value: (binary
+      left: (int_literal)
+      operator: (arithmetic_op)
+      right: (int_literal)))
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (binary
-        left: (int_literal)
-        operator: (arithmetic_op)
-        right: (int_literal))))
+    value: (binary
+      left: (int_literal)
+      operator: (arithmetic_op)
+      right: (int_literal)))
   (print_statement
-    value: (expression
-      (identifier)))
+    value: (identifier))
   (print_statement
-    value: (expression
-      (identifier))))
-
+    value: (identifier)))

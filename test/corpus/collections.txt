@@ -14,14 +14,11 @@ let x = [
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (list
-        (expression
-          (int_literal))
-        (expression
-          (int_literal))
-        (expression
-          (int_literal))))))
+    value: (list
+      (int_literal)
+      (int_literal)
+      (int_literal))))
+
 ===
 multiline_map
 ===
@@ -40,26 +37,20 @@ let m = [
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (map
-        (map_entry
-          key: (expression
-            (string_literal
-              content: (string_content)))
-          value: (expression
-            (int_literal)))
-        (map_entry
-          key: (expression
-            (string_literal
-              content: (string_content)))
-          value: (expression
-            (int_literal)))
-        (map_entry
-          key: (expression
-            (string_literal
-              content: (string_content)))
-          value: (expression
-            (int_literal)))))))
+    value: (map
+      (map_entry
+        key: (string_literal
+          content: (string_content))
+        value: (int_literal))
+      (map_entry
+        key: (string_literal
+          content: (string_content))
+        value: (int_literal))
+      (map_entry
+        key: (string_literal
+          content: (string_content))
+        value: (int_literal)))))
+
 ===
 print_map_in_slide
 ===
@@ -78,28 +69,21 @@ slide "test"
       (let_binding
         name: (pattern
           (identifier_pattern))
-        value: (expression
-          (list
-            (expression
-              (lambda
-                arguments: (argument_list)
-                body: (expression
-                  (int_literal)))))))
+        value: (list
+          (lambda
+            arguments: (argument_list)
+            body: (int_literal))))
       (print_statement
-        value: (expression
-          (map
-            (map_entry
-              key: (expression
-                (string_literal
-                  content: (string_content)))
-              value: (expression
-                (identifier)))
-            (map_entry
-              key: (expression
-                (string_literal
-                  content: (string_content)))
-              value: (expression
-                (identifier)))))))))
+        value: (map
+          (map_entry
+            key: (string_literal
+              content: (string_content))
+            value: (identifier))
+          (map_entry
+            key: (string_literal
+              content: (string_content))
+            value: (identifier)))))))
+
 ===
 multiline_destructuring_assignment
 ===
@@ -129,23 +113,17 @@ print z
           (identifier_pattern))
         (pattern
           (identifier_pattern))))
-    value: (expression
-      (list
-        (expression
-          (int_literal))
-        (expression
-          (int_literal))
-        (expression
-          (int_literal)))))
+    value: (list
+      (int_literal)
+      (int_literal)
+      (int_literal)))
   (print_statement
-    value: (expression
-      (identifier)))
+    value: (identifier))
   (print_statement
-    value: (expression
-      (identifier)))
+    value: (identifier))
   (print_statement
-    value: (expression
-      (identifier))))
+    value: (identifier)))
+
 ===
 multiline_subscript_assignment
 ===
@@ -164,23 +142,15 @@ print x
   (var_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (list
-        (expression
-          (int_literal))
-        (expression
-          (int_literal))
-        (expression
-          (int_literal)))))
-  (expression
-    (assignment
-      left: (subscript
-        value: (identifier)
-        index: (expression
-          (int_literal)))
-      operator: (assignment_op)
-      right: (int_literal)))
+    value: (list
+      (int_literal)
+      (int_literal)
+      (int_literal)))
+  (assignment
+    left: (subscript
+      value: (identifier)
+      index: (int_literal))
+    operator: (assignment_op)
+    right: (int_literal))
   (print_statement
-    value: (expression
-      (identifier))))
-
+    value: (identifier)))

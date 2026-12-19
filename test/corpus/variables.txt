@@ -21,44 +21,37 @@ print type_of(1.0)
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (direction_literal
-        magnitude: (number)
-        direction: (direction))))
+    value: (direction_literal
+      magnitude: (number)
+      direction: (direction)))
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (float_literal
-        value: (number)
-        unit: (unit))))
+    value: (float_literal
+      value: (number)
+      unit: (unit)))
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (float_literal
-        value: (number)
-        unit: (unit))))
+    value: (float_literal
+      value: (number)
+      unit: (unit)))
   (print_statement
-    value: (expression
-      (identifier)))
+    value: (identifier))
   (print_statement
-    value: (expression
-      (call
-        function: (identifier)
-        arguments: (argument_list
-          (argument
-            value: (expression
-              (int_literal)))))))
+    value: (call
+      function: (identifier)
+      arguments: (argument_list
+        (argument
+          value: (int_literal)))))
   (print_statement
-    value: (expression
-      (call
-        function: (identifier)
-        arguments: (argument_list
-          (argument
-            value: (expression
-              (float_literal
-                value: (number)))))))))
+    value: (call
+      function: (identifier)
+      arguments: (argument_list
+        (argument
+          value: (float_literal
+            value: (number)))))))
+
 ===
 weird_let_assignment
 ===
@@ -74,11 +67,10 @@ print x
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (int_literal)))
+    value: (int_literal))
   (print_statement
-    value: (expression
-      (identifier))))
+    value: (identifier)))
+
 ===
 leading_newlines_and_comments
 ===
@@ -97,6 +89,4 @@ let ok = 1
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (int_literal))))
-
+    value: (int_literal)))

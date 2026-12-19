@@ -7,7 +7,7 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const IDENT = /[\p{Alphabetic}_][\p{Alphabetic}\p{Number}_]*/;
+const IDENT = /[\p{Alphabetic}_][\p{Alphabetic}\p{Number}_]*/u;
 const DELIM = /\n|;/;
 
 const PREC = {
@@ -65,7 +65,7 @@ const if_statement_rule = ($, recursor, body) => seq(
   "if",
   "(",
   repeat("\n"),
-  field("condition", $.expression),
+  field("condition", $._expression),
   ")",
   repeat("\n"),
   field("consequence", alias(body, $.statement_group)),
@@ -88,7 +88,7 @@ const for_statement_rule = ($, body) => seq(
   "(",
   field("pattern", $.pattern),
   "in",
-  field("iterable", $.expression),
+  field("iterable", $._expression),
   ")",
   repeat("\n"),
   field("body", alias(body, $.statement_group))
@@ -102,7 +102,7 @@ const for_statement_rule = ($, body) => seq(
 const while_statement_rule = ($, body) => seq(
   "while",
   "(",
-  field("condition", $.expression),
+  field("condition", $._expression),
   ")",
   repeat("\n"),
   field("body", alias(body, $.statement_group))
@@ -176,7 +176,7 @@ export default grammar({
       optional(seq(
         "=",
         repeat("\n"),
-        field("default", $.expression),
+        field("default", $._expression),
         repeat("\n")
       ))
     ),
@@ -201,7 +201,7 @@ export default grammar({
       field("arguments", alias($._decl_argument_list, $.argument_list)),
       repeat("\n"),
       field("body", choice(
-        $.expression,
+        $._expression,
         alias($._block_bound_statement_group, $.statement_group)
       ))
     ),
@@ -212,12 +212,12 @@ export default grammar({
       "[",
       repeat("\n"),
       optional(seq(
-        $.expression,
+        $._expression,
         repeat(seq(
           repeat("\n"),
           ",",
           repeat("\n"),
-          $.expression,
+          $._expression,
         )),
         repeat("\n")
       )),
@@ -225,11 +225,11 @@ export default grammar({
     )),
 
     map_entry: $ => seq(
-      field("key", $.expression),
+      field("key", $._expression),
       repeat("\n"),
       "->",
       repeat("\n"),
-      field("value", $.expression),
+      field("value", $._expression),
     ),
     
     map: $ => prec(0, seq(
@@ -253,7 +253,7 @@ export default grammar({
       field("name", $.pattern),
       "=",
       repeat("\n"),
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     var_binding: $ => seq(
@@ -261,7 +261,7 @@ export default grammar({
       field("name", $.pattern),
       "=",
       repeat("\n"),
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     mesh_binding: $ => seq(
@@ -269,7 +269,7 @@ export default grammar({
       field("name", $.identifier),
       "=",
       repeat("\n"),
-      field("value", $.expression),
+      field("value", $._expression),
     ),
 
     // Only valid in a top-level context (source_file or slide_section root)
@@ -277,7 +277,7 @@ export default grammar({
       "param",
       field("name", $.identifier),
       "=",
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     _integer: _ => /-?[0-9]+/,
@@ -287,6 +287,17 @@ export default grammar({
     _unit: $ => alias(token.immediate("dg"), $.unit),
 
     int_literal: $ => $._integer,
+
+    imaginary_literal: $ => choice(
+      seq(
+        field("value", alias($._decimal, $.number)),
+        token.immediate("i")
+      ),
+      seq(
+        field("value", alias($._integer, $.number)),
+        token.immediate("i")
+      )
+    ),
 
     float_literal: $ => choice(
       seq(
@@ -334,66 +345,51 @@ export default grammar({
       field("body", alias($._anim_bound_statement_group, $.statement_group)),
     ),
 
-    expression: $ => $._assignment_expression,
+    expression: $ => $._expression,
+
+    // Flat expression grammar - single hidden _expression choice replaces the precedence ladder
+    _expression: $ => choice(
+      $.assignment,
+      alias($._append_binary, $.binary),
+      alias($._or_binary, $.binary),
+      alias($._and_binary, $.binary),
+      alias($._comparison_binary, $.binary),
+      alias($._additive_binary, $.binary),
+      alias($._multiplicative_binary, $.binary),
+      alias($._unary, $.unary),
+      alias($._power_binary, $.binary),
+      $._postfix_expression
+    ),
 
     assignment: $ => prec.right(PREC.ASSIGNMENT, seq(
-      field("left", $._append_expression),
+      field("left", $._expression),
       field("operator", alias(choice("=", ".="), $.assignment_op)),
       repeat("\n"),
-      field("right", $._assignment_expression)
+      field("right", $._expression)
     )),
 
-    _assignment_expression: $ => choice(
-      $.assignment,
-      $._append_expression
-    ),
-
-    _append_binary:$ => prec.left(PREC.APPEND, seq(
-      field("left", $._append_expression),
+    _append_binary: $ => prec.left(PREC.APPEND, seq(
+      field("left", $._expression),
       field("operator", alias("..", $.append_op)),
-      field("right", $._or_expression)
+      field("right", $._expression)
     )),
-
-    _append_expression: $ => choice(
-      alias(
-        $._append_binary,
-        $.binary
-      ),
-      $._or_expression
-    ),
 
     _or_binary: $ => prec.left(PREC.OR, seq(
-      field("left", $._or_expression),
+      field("left", $._expression),
       field("operator", alias("or", $.logical_op)),
       repeat("\n"),
-      field("right", $._and_expression)
+      field("right", $._expression)
     )),
-
-    _or_expression: $ => choice(
-      alias(
-        $._or_binary,
-        $.binary
-      ),
-      $._and_expression
-    ),
 
     _and_binary: $ => prec.left(PREC.AND, seq(
-      field("left", $._and_expression),
+      field("left", $._expression),
       field("operator", alias("and", $.logical_op)),
       repeat("\n"),
-      field("right", $._comparison_expression)
+      field("right", $._expression)
     )),
 
-    _and_expression: $ => choice(
-      alias(
-        $._and_binary,
-        $.binary
-      ),
-      $._comparison_expression
-    ),
-
     _comparison_binary: $ => prec.left(PREC.COMPARISON, seq(
-      field("left", $._comparison_expression),
+      field("left", $._expression),
       field(
         "operator",
         alias(
@@ -402,72 +398,35 @@ export default grammar({
         )
       ),
       repeat("\n"),
-      field("right", $._additive_expression)
+      field("right", $._expression)
     )),
-
-    _comparison_expression: $ => choice(
-      alias(
-        $._comparison_binary,
-        $.binary
-      ),
-      $._additive_expression
-    ),
 
     _additive_binary: $ => prec.left(PREC.ADDITIVE, seq(
-      field("left", $._additive_expression),
+      field("left", $._expression),
       field("operator", alias(choice("+", "-"), $.arithmetic_op)),
       repeat("\n"),
-      field("right", $._multiplicative_expression)
+      field("right", $._expression)
     )),
-
-    _additive_expression: $ => choice(
-      alias(
-        $._additive_binary,
-        $.binary
-      ),
-      $._multiplicative_expression
-    ),
 
     _multiplicative_binary: $ => prec.left(PREC.MULTIPLICATIVE, seq(
-      field("left", $._multiplicative_expression),
+      field("left", $._expression),
       field("operator", alias(choice("*", "/", "//"), $.arithmetic_op)),
-      field("right", $._unary_expression)
+      field("right", $._expression)
     )),
-
-    _multiplicative_expression: $ => choice(
-      alias(
-        $._multiplicative_binary,
-        $.binary
-      ),
-      $._unary_expression
-    ),
 
     _unary: $ => prec(PREC.UNARY, seq(
       field("operator", choice(
         alias("-", $.arithmetic_op),
         alias("not", $.logical_op)
       )),
-      field("argument", $._unary_expression)
+      field("argument", $._expression)
     )),
-
-    _unary_expression: $ => choice(
-      alias($._unary, $.unary),
-      $._power_expression
-    ),
 
     _power_binary: $ => prec.right(PREC.POWER, seq(
       field("left", $._postfix_expression),
       field("operator", alias("^", $.arithmetic_op)),
-      field("right", $._unary_expression)
+      field("right", $._expression)
     )),
-
-    _power_expression: $ => choice(
-      prec.right(PREC.POWER, alias(
-        $._power_binary,
-        $.binary
-      )),
-      $._postfix_expression
-    ),
 
     _postfix_expression: $ => choice(
       $._primary_expression,
@@ -484,7 +443,7 @@ export default grammar({
         field("label", $.identifier),
         ":"
       )),
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     _call_argument_list: $ => seq(
@@ -522,7 +481,7 @@ export default grammar({
       field("value", $._postfix_expression),
       "[",
       repeat("\n"),
-      field("index", $.expression),
+      field("index", $._expression),
       repeat("\n"),
       "]"
     )),
@@ -549,6 +508,7 @@ export default grammar({
       $.stateful_reference,
 
       $.int_literal,
+      $.imaginary_literal,
       $.float_literal,
       $.direction_literal,
       $.string_literal,
@@ -567,7 +527,7 @@ export default grammar({
       seq(
         "(",
         repeat("\n"),
-        $.expression,
+        $._expression,
         repeat("\n"),
         ")"
       )
@@ -613,25 +573,25 @@ export default grammar({
           
     print_statement: $ => seq(
       "print",
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     // Only valid inside a slide section or anim block
     play_statement: $ => seq(
       "play",
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     // Only valid inside a lambda or a block
     return_statement: $ => seq(
       "return",
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     // Only valid inside a lambda or a block
     dot_statement: $ => seq(
       ".",
-      field("value", $.expression)
+      field("value", $._expression)
     ),
 
     // Only valid inside a loop
@@ -645,7 +605,7 @@ export default grammar({
       $.var_binding,
       $.mesh_binding,
 
-      $.expression
+      $._expression
     ),
 
     _statement: $ => choice(

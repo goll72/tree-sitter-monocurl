@@ -16,17 +16,16 @@ slide "2"
       content: (string_content))
     body: (statement_group
       (print_statement
-        value: (expression
-          (string_literal
-            content: (string_content))))))
+        value: (string_literal
+          content: (string_content)))))
   (slide_section
     name: (string_literal
       content: (string_content))
     body: (statement_group
       (print_statement
-        value: (expression
-          (string_literal
-            content: (string_content)))))))
+        value: (string_literal
+          content: (string_content))))))
+
 ===
 slide_section_with_blank_line
 ===
@@ -46,27 +45,21 @@ slide "x"
       content: (string_content))
     body: (statement_group
       (play_statement
-        value: (expression
-          (call
-            function: (identifier)
-            arguments: (argument_list
-              (argument
-                value: (expression
-                  (float_literal
-                    value: (number))))))))
+        value: (call
+          function: (identifier)
+          arguments: (argument_list
+            (argument
+              value: (float_literal
+                value: (number))))))
       (for_statement
         pattern: (pattern
           (identifier_pattern))
-        iterable: (expression
-          (list))
+        iterable: (list)
         body: (statement_group
           (play_statement
-            value: (expression
-              (call
-                function: (identifier)
-                arguments: (argument_list
-                  (argument
-                    value: (expression
-                      (float_literal
-                        value: (number)))))))))))))
-
+            value: (call
+              function: (identifier)
+              arguments: (argument_list
+                (argument
+                  value: (float_literal
+                    value: (number)))))))))))

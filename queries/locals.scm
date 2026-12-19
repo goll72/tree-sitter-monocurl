@@ -17,5 +17,5 @@
     (argument
       name: (identifier) @local.definition)))
 
-(expression
-  (identifier) @local.reference)
+; Note: This also matches mesh_binding names that are definitions, not just references
+(identifier) @local.reference

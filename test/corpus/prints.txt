@@ -8,8 +8,8 @@ print 1
 
 (source_file
   (print_statement
-    value: (expression
-      (int_literal))))
+    value: (int_literal)))
+
 ===
 print_in_slide
 ===
@@ -25,8 +25,8 @@ slide "test"
       content: (string_content))
     body: (statement_group
       (print_statement
-        value: (expression
-          (int_literal))))))
+        value: (int_literal)))))
+
 ===
 return_statement
 ===
@@ -38,11 +38,8 @@ return_statement
 ---
 
 (source_file
-  (expression
-    (lambda
-      arguments: (argument_list)
-      body: (statement_group
-        (return_statement
-          value: (expression
-            (nil_literal)))))))
-
+  (lambda
+    arguments: (argument_list)
+    body: (statement_group
+      (return_statement
+        value: (nil_literal)))))

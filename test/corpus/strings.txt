@@ -16,9 +16,9 @@ fdsfdsfsd
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (multiline_string_literal
-        content: (string_content)))))
+    value: (multiline_string_literal
+      content: (string_content))))
+
 ===
 string_literals
 ===
@@ -32,15 +32,14 @@ let c = "%%%""
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (string_literal
-        content: (string_content))))
+    value: (string_literal
+      content: (string_content)))
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (string_literal
-        content: (string_content)))))
+    value: (string_literal
+      content: (string_content))))
+
 ===
 raw_multiline_string
 ===
@@ -50,7 +49,5 @@ raw_multiline_string
 ---
 
 (source_file
-  (expression
-    (multiline_string_literal
-      content: (string_content))))
-
+  (multiline_string_literal
+    content: (string_content)))

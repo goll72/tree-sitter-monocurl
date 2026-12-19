@@ -37,94 +37,75 @@ j(12, 1)
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)
-            default: (expression
-              (int_literal))))
-        body: (statement_group
-          (return_statement
-            value: (expression
-              (nil_literal)))))))
-  (let_binding
-    name: (pattern
-      (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)
-            default: (expression
-              (int_literal))))
-        body: (statement_group
-          (return_statement
-            value: (expression
-              (nil_literal)))))))
-  (let_binding
-    name: (pattern
-      (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)
-            default: (expression
-              (int_literal))))
-        body: (statement_group
-          (return_statement
-            value: (expression
-              (nil_literal)))))))
-  (let_binding
-    name: (pattern
-      (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier))
-          (argument
-            name: (identifier)))
-        body: (statement_group
-          (return_statement
-            value: (expression
-              (nil_literal)))))))
-  (let_binding
-    name: (pattern
-      (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)
-            default: (expression
-              (int_literal)))
-          (argument
-            name: (identifier)
-            default: (expression
-              (int_literal))))
-        body: (statement_group
-          (return_statement
-            value: (expression
-              (nil_literal)))))))
-  (expression
-    (call
-      function: (identifier)
+    value: (lambda
       arguments: (argument_list
         (argument
-          value: (expression
-            (int_literal))))))
-  (expression
-    (call
-      function: (identifier)
+          name: (identifier)
+          default: (int_literal)))
+      body: (statement_group
+        (return_statement
+          value: (nil_literal)))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (lambda
       arguments: (argument_list
         (argument
-          value: (expression
-            (int_literal)))
+          name: (identifier)
+          default: (int_literal)))
+      body: (statement_group
+        (return_statement
+          value: (nil_literal)))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (lambda
+      arguments: (argument_list
         (argument
-          value: (expression
-            (int_literal)))))))
+          name: (identifier)
+          default: (int_literal)))
+      body: (statement_group
+        (return_statement
+          value: (nil_literal)))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (lambda
+      arguments: (argument_list
+        (argument
+          name: (identifier))
+        (argument
+          name: (identifier)))
+      body: (statement_group
+        (return_statement
+          value: (nil_literal)))))
+  (let_binding
+    name: (pattern
+      (identifier_pattern))
+    value: (lambda
+      arguments: (argument_list
+        (argument
+          name: (identifier)
+          default: (int_literal))
+        (argument
+          name: (identifier)
+          default: (int_literal)))
+      body: (statement_group
+        (return_statement
+          value: (nil_literal)))))
+  (call
+    function: (identifier)
+    arguments: (argument_list
+      (argument
+        value: (int_literal))))
+  (call
+    function: (identifier)
+    arguments: (argument_list
+      (argument
+        value: (int_literal))
+      (argument
+        value: (int_literal)))))
+
 ===
 lambda_default_argument
 ===
@@ -145,50 +126,42 @@ print f(0)
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (list
-        (expression
-          (int_literal)))))
+    value: (list
+      (int_literal)))
   (comment)
   (comment)
   (comment)
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)
-            default: (expression
-              (assignment
-                left: (subscript
-                  value: (identifier)
-                  index: (expression
-                    (int_literal)))
-                operator: (assignment_op)
-                right: (binary
-                  left: (subscript
-                    value: (identifier)
-                    index: (expression
-                      (int_literal)))
-                  operator: (arithmetic_op)
-                  right: (int_literal))))))
-        body: (statement_group
-          (return_statement
-            value: (expression
-              (binary
-                left: (identifier)
-                operator: (arithmetic_op)
-                right: (identifier))))))))
+    value: (lambda
+      arguments: (argument_list
+        (argument
+          name: (identifier)
+          default: (assignment
+            left: (subscript
+              value: (identifier)
+              index: (int_literal))
+            operator: (assignment_op)
+            right: (binary
+              left: (subscript
+                value: (identifier)
+                index: (int_literal))
+              operator: (arithmetic_op)
+              right: (int_literal)))))
+      body: (statement_group
+        (return_statement
+          value: (binary
+            left: (identifier)
+            operator: (arithmetic_op)
+            right: (identifier))))))
   (print_statement
-    value: (expression
-      (call
-        function: (identifier)
-        arguments: (argument_list
-          (argument
-            value: (expression
-              (int_literal))))))))
+    value: (call
+      function: (identifier)
+      arguments: (argument_list
+        (argument
+          value: (int_literal))))))
+
 ===
 native_function_call
 ===
@@ -203,20 +176,18 @@ __monocurl__native__ f()
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)))
-        body: (expression
-          (binary
-            left: (identifier)
-            operator: (arithmetic_op)
-            right: (int_literal))))))
-  (expression
-    (call
-      (native_marker)
-      function: (identifier))))
+    value: (lambda
+      arguments: (argument_list
+        (argument
+          name: (identifier)))
+      body: (binary
+        left: (identifier)
+        operator: (arithmetic_op)
+        right: (int_literal))))
+  (call
+    (native_marker)
+    function: (identifier)))
+
 ===
 lambda_with_block_body
 ===
@@ -234,23 +205,19 @@ print f(0)
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)))
-        body: (statement_group
-          (dot_statement
-            value: (expression
-              (int_literal)))))))
+    value: (lambda
+      arguments: (argument_list
+        (argument
+          name: (identifier)))
+      body: (statement_group
+        (dot_statement
+          value: (int_literal)))))
   (print_statement
-    value: (expression
-      (call
-        function: (identifier)
-        arguments: (argument_list
-          (argument
-            value: (expression
-              (int_literal))))))))
+    value: (call
+      function: (identifier)
+      arguments: (argument_list
+        (argument
+          value: (int_literal))))))
 
 ===
 lambda_returning_block_expression
@@ -265,25 +232,20 @@ print f(0)
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)))
-        body: (expression
-          (block
-            body: (statement_group
-              (dot_statement
-                value: (expression
-                  (int_literal)))))))))
+    value: (lambda
+      arguments: (argument_list
+        (argument
+          name: (identifier)))
+      body: (block
+        body: (statement_group
+          (dot_statement
+            value: (int_literal))))))
   (print_statement
-    value: (expression
-      (call
-        function: (identifier)
-        arguments: (argument_list
-          (argument
-            value: (expression
-              (int_literal))))))))
+    value: (call
+      function: (identifier)
+      arguments: (argument_list
+        (argument
+          value: (int_literal))))))
 
 ===
 lambda_returning_anim_expression
@@ -298,28 +260,21 @@ print f(0)
   (let_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (lambda
-        arguments: (argument_list
-          (argument
-            name: (identifier)))
-        body: (expression
-          (anim
-            body: (statement_group
-              (play_statement
-                value: (expression
-                  (call
-                    function: (identifier)
-                    arguments: (argument_list
-                      (argument
-                        value: (expression
-                          (int_literal)))))))))))))
+    value: (lambda
+      arguments: (argument_list
+        (argument
+          name: (identifier)))
+      body: (anim
+        body: (statement_group
+          (play_statement
+            value: (call
+              function: (identifier)
+              arguments: (argument_list
+                (argument
+                  value: (int_literal)))))))))
   (print_statement
-    value: (expression
-      (call
-        function: (identifier)
-        arguments: (argument_list
-          (argument
-            value: (expression
-              (int_literal))))))))
-
+    value: (call
+      function: (identifier)
+      arguments: (argument_list
+        (argument
+          value: (int_literal))))))

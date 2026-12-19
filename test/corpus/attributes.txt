@@ -26,54 +26,41 @@ print $ t
     module: (identifier))
   (mesh_binding
     name: (identifier)
-    value: (expression
-      (call
-        function: (identifier)
-        arguments: (argument_list
-          (argument
-            label: (identifier)
-            value: (expression
-              (int_literal)))))))
+    value: (call
+      function: (identifier)
+      arguments: (argument_list
+        (argument
+          label: (identifier)
+          value: (int_literal)))))
   (print_statement
-    value: (expression
-      (access
-        value: (identifier)
-        attribute: (identifier))))
+    value: (access
+      value: (identifier)
+      attribute: (identifier)))
   (var_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (list
-        (expression
-          (int_literal)))))
+    value: (list
+      (int_literal)))
   (var_binding
     name: (pattern
       (identifier_pattern))
-    value: (expression
-      (list
-        (expression
-          (int_literal)))))
-  (expression
-    (assignment
+    value: (list
+      (int_literal)))
+  (assignment
+    left: (identifier)
+    operator: (assignment_op)
+    right: (binary
       left: (identifier)
-      operator: (assignment_op)
-      right: (binary
+      operator: (append_op)
+      right: (assignment
         left: (identifier)
-        operator: (append_op)
-        right: (expression
-          (assignment
-            left: (identifier)
-            operator: (assignment_op)
-            right: (int_literal))))))
+        operator: (assignment_op)
+        right: (int_literal))))
   (param_binding
     name: (identifier)
-    value: (expression
-      (int_literal)))
+    value: (int_literal))
   (print_statement
-    value: (expression
-      (identifier)))
+    value: (identifier))
   (print_statement
-    value: (expression
-      (stateful_reference
-        name: (identifier)))))
-
+    value: (stateful_reference
+      name: (identifier))))
