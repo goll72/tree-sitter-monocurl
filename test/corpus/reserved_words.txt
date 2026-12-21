@@ -1,0 +1,194 @@
+========================================
+unnamed_slide
+========================================
+
+slide
+print 1
+slide "b"
+print 2
+slide # comment
+print 3
+
+----------------------------------------
+
+(source_file
+  (slide_section
+    (statement_group
+      (print_statement
+        (int_literal))))
+  (slide_section
+    (string_literal
+      (string_content))
+    (statement_group
+      (print_statement
+        (int_literal))))
+  (slide_section
+    (comment)
+    (statement_group
+      (print_statement
+        (int_literal)))))
+
+========================================
+break_and_continue_in_animated_loops
+========================================
+
+slide "a"
+while (x) {
+  play f
+  if (y) { break }
+  else if (z) { continue }
+  else { break }
+}
+for (i in l) { play g
+  continue }
+
+----------------------------------------
+
+(source_file
+  (slide_section
+    (string_literal
+      (string_content))
+    (statement_group
+      (while_statement
+        (identifier)
+        (statement_group
+          (play_statement
+            (identifier))
+          (if_statement
+            (identifier)
+            (statement_group
+              (break_statement))
+            (if_statement
+              (identifier)
+              (statement_group
+                (continue_statement))
+              (statement_group
+                (break_statement))))))
+      (for_statement
+        (pattern
+          (identifier_pattern))
+        (identifier)
+        (statement_group
+          (play_statement
+            (identifier))
+          (continue_statement))))))
+
+========================================
+keywords_are_allowed_in_import_paths
+========================================
+
+import std.mesh
+import slide.util
+import a.in
+
+----------------------------------------
+
+(source_file
+  (import_statement
+    (identifier)
+    (identifier))
+  (import_statement
+    (identifier)
+    (identifier))
+  (import_statement
+    (identifier)
+    (identifier)))
+
+========================================
+reserved_word_slide_is_not_an_identifier
+:error
+========================================
+
+let slide = 3
+
+----------------------------------------
+
+
+
+========================================
+reserved_word_slide_in_expr_is_not_an_identifier
+:error
+========================================
+
+slide = 1
+print slide
+
+----------------------------------------
+
+
+
+========================================
+reserved_word_else_is_not_an_identifier
+:error
+========================================
+
+let else = 1
+
+----------------------------------------
+
+
+
+========================================
+reserved_word_in_access_is_not_an_identifier
+:error
+========================================
+
+let x = a.slide
+
+----------------------------------------
+
+
+
+========================================
+reserved_word_in_label_is_not_an_identifier
+:error
+========================================
+
+let x = f(slide: 1)
+
+----------------------------------------
+
+
+
+========================================
+reserved_word_anim_is_not_an_identifier
+:error
+========================================
+
+let anim = 1
+
+----------------------------------------
+
+
+
+========================================
+identifiers_that_start_with_a_keyword
+========================================
+
+let slides = 1
+let slider = slides
+let in_x = not_y and or_z
+let elsewhere = mesh_x
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (int_literal))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (identifier))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (binary
+      (identifier)
+      (logical_op)
+      (identifier)))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (identifier)))

@@ -1,0 +1,368 @@
+========================================
+if_with_else_on_a_new_line
+========================================
+
+if (a) {
+  b
+}
+else {
+  c
+}
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (identifier)
+    (statement_group
+      (identifier))
+    (statement_group
+      (identifier))))
+
+========================================
+else_if_chain_on_new_lines
+========================================
+
+if (a) { b }
+else if (c) { d }
+else { e }
+print 1
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (identifier)
+    (statement_group
+      (identifier))
+    (if_statement
+      (identifier)
+      (statement_group
+        (identifier))
+      (statement_group
+        (identifier))))
+  (print_statement
+    (int_literal)))
+
+========================================
+else_after_blank_lines_and_comments
+========================================
+
+if (a) { b }
+
+# note
+/* more */
+else { c }
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (identifier)
+    (statement_group
+      (identifier))
+    (comment)
+    (comment)
+    (statement_group
+      (identifier))))
+
+========================================
+if_without_else_followed_by_a_statement
+========================================
+
+if (a) { b }
+print 1
+
+if (c) { d }
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (identifier)
+    (statement_group
+      (identifier)))
+  (print_statement
+    (int_literal))
+  (if_statement
+    (identifier)
+    (statement_group
+      (identifier))))
+
+========================================
+identifier_starting_with_else_is_not_else
+========================================
+
+if (a) { b }
+elsewhere = 1
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (identifier)
+    (statement_group
+      (identifier)))
+  (assignment
+    (identifier)
+    (assignment_op)
+    (int_literal)))
+
+========================================
+else_inside_blocks_and_loops
+========================================
+
+let f = block {
+  if (a) { return 1 }
+  else { return 2 }
+}
+for (i in x) {
+  if (a) { continue }
+  else { break }
+}
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (block
+      (statement_group
+        (if_statement
+          (identifier)
+          (statement_group
+            (return_statement
+              (int_literal)))
+          (statement_group
+            (return_statement
+              (int_literal)))))))
+  (for_statement
+    (pattern
+      (identifier_pattern))
+    (identifier)
+    (statement_group
+      (if_statement
+        (identifier)
+        (statement_group
+          (continue_statement))
+        (statement_group
+          (break_statement))))))
+
+========================================
+empty_map_literal
+========================================
+
+let p = [->]
+let q = [ -> ]
+let r = [
+  ->
+]
+let e = []
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (map))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (map))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (map))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (list)))
+
+========================================
+return_value_on_next_line
+========================================
+
+let f = |x| {
+  return
+    x + 1
+}
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (lambda
+      (argument_list
+        (argument
+          (identifier)))
+      (statement_group
+        (return_statement
+          (binary
+            (identifier)
+            (arithmetic_op)
+            (int_literal)))))))
+
+========================================
+call_argument_value_on_next_line
+========================================
+
+let a = f(tex:
+  [1, 2])
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (call
+      (identifier)
+      (argument_list
+        (argument
+          (identifier)
+          (list
+            (int_literal)
+            (int_literal)))))))
+
+========================================
+multiline_call_arguments
+========================================
+
+let a = f(
+  1,
+  g(2,
+    3)
+  ,
+  x: 4
+)
+let b = f(
+)
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (call
+      (identifier)
+      (argument_list
+        (argument
+          (int_literal))
+        (argument
+          (call
+            (identifier)
+            (argument_list
+              (argument
+                (int_literal))
+              (argument
+                (int_literal)))))
+        (argument
+          (identifier)
+          (int_literal)))))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (call
+      (identifier))))
+
+========================================
+multiline_lambda_arguments
+========================================
+
+let f = |a
+  , b = 1
+  , &c
+|
+  a
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (lambda
+      (argument_list
+        (argument
+          (identifier))
+        (argument
+          (identifier)
+          (int_literal))
+        (argument
+          (identifier)))
+      (identifier))))
+
+========================================
+native_call_chaining
+========================================
+
+let a = __monocurl__native__ f(x)(y)
+let b = __monocurl__native__ f(x)[0].g
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (call
+      (call
+        (native_marker)
+        (identifier)
+        (argument_list
+          (argument
+            (identifier))))
+      (argument_list
+        (argument
+          (identifier)))))
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (access
+      (subscript
+        (call
+          (native_marker)
+          (identifier)
+          (argument_list
+            (argument
+              (identifier))))
+        (int_literal))
+      (identifier))))
+
+========================================
+newlines_in_operator_call_argument_list
+========================================
+
+let a = f{
+  1,
+  2} x
+
+----------------------------------------
+
+(source_file
+  (let_binding
+    (pattern
+      (identifier_pattern))
+    (operator_call
+      (identifier)
+      (argument_list
+        (argument
+          (int_literal))
+        (argument
+          (int_literal)))
+      (identifier))))
+
+========================================
+newlines_before_closing_brace_operator_call
+:error
+========================================
+
+let b = g{
+} y
+
+---
