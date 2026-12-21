@@ -60,7 +60,7 @@ const statement_group_rule = (
  * @param {GrammarSymbols<T>} $
  * @param {RuleOrLiteral} recursor
  * @param {RuleOrLiteral} body
- */ 
+ */
 const if_statement_rule = ($, recursor, body) => seq(
   "if",
   "(",
@@ -70,6 +70,8 @@ const if_statement_rule = ($, recursor, body) => seq(
   repeat("\n"),
   field("consequence", alias(body, $.statement_group)),
   optional(seq(
+    $._else_marker,
+    repeat("\n"),
     "else",
     field("alternative", choice(
       alias(body, $.statement_group),
@@ -82,7 +84,7 @@ const if_statement_rule = ($, recursor, body) => seq(
  * @template {string} T
  * @param {GrammarSymbols<T>} $
  * @param {RuleOrLiteral} body
- */ 
+ */
 const for_statement_rule = ($, body) => seq(
   "for",
   "(",
@@ -98,7 +100,7 @@ const for_statement_rule = ($, body) => seq(
  * @template {string} T
  * @param {GrammarSymbols<T>} $
  * @param {RuleOrLiteral} body
- */ 
+ */
 const while_statement_rule = ($, body) => seq(
   "while",
   "(",
@@ -107,7 +109,7 @@ const while_statement_rule = ($, body) => seq(
   repeat("\n"),
   field("body", alias(body, $.statement_group))
 );
-    
+
 export default grammar({
   name: "monocurl",
 
@@ -115,7 +117,14 @@ export default grammar({
   externals: $ => [
     $._multiline_string_start,
     $._multiline_string_content,
-    $._multiline_string_end
+    $._multiline_string_end,
+    // Zero-width: `else` follows (past newlines and comments)
+    $._else_marker,
+    // Zero-width: the body of a slide section ends here, i.e. what
+    // follows (past delimiters and trivia) is the next `slide` or EOF
+    $._slide_end,
+    // Never produced; only valid while recovering from a syntax error
+    $._error_sentinel
   ],
 
   extras: $ => [
@@ -123,15 +132,15 @@ export default grammar({
     $.comment
   ],
 
-  conflicts: $ => [
-    [$.call],
-    [$._decl_argument],
-    [$._call_argument_list],
-    [$.slide_section],
-    [$._toplevel_anim_bound_statement_group]
-  ],
-
   word: $ => $.identifier,
+
+  reserved: {
+    global: _ => [
+      "import", "break", "block", "continue", "return", "if", "else", "for",
+      "while", "operator", "let", "var", "mesh", "param", "anim", "play",
+      "print", "slide", "nil", "__monocurl__native__", "and", "or", "not", "in"
+    ]
+  },
 
   rules: {
     source_file: $ => seq(
@@ -153,8 +162,12 @@ export default grammar({
 
     import_statement: $ => seq(
       "import",
+      // Module paths don't use the `$.identifier` token
+      // rule directly so that reserved words are allowed
       field("module", seq(
-        $.identifier,
+        // `prec(1, ...)` is used to prevent tree-sitter from merging
+        // `token(IDENT)` and `$.identifier` to the same token
+        alias(token(prec(1, IDENT)), $.identifier),
         repeat(seq(
           token.immediate("."),
           alias(token.immediate(IDENT), $.identifier)
@@ -187,15 +200,13 @@ export default grammar({
       optional(seq(
         alias($._decl_argument, $.argument),
         repeat(seq(
-          repeat("\n"),
           ",",
           repeat("\n"),
           alias($._decl_argument, $.argument)
-        )),
-        repeat("\n"),
+        ))
       )),
       "|"
-    ), 
+    ),
 
     lambda: $ => seq(
       field("arguments", alias($._decl_argument_list, $.argument_list)),
@@ -205,7 +216,7 @@ export default grammar({
         alias($._block_bound_statement_group, $.statement_group)
       ))
     ),
-    
+
     operator: $ => seq("operator", $.lambda),
 
     list: $ => prec(1, seq(
@@ -231,19 +242,25 @@ export default grammar({
       repeat("\n"),
       field("value", $._expression),
     ),
-    
+
     map: $ => prec(0, seq(
       "[",
       repeat("\n"),
-      optional(seq(
-        $.map_entry,
-        repeat(seq(
-          repeat("\n"),
-          ",",
-          repeat("\n"),
+      optional(choice(
+        seq(
+          "->",
+          repeat("\n")
+        ),
+        seq(
           $.map_entry,
-        )),
-        repeat("\n")
+          repeat(seq(
+            repeat("\n"),
+            ",",
+            repeat("\n"),
+            $.map_entry,
+          )),
+          repeat("\n")
+        )
       )),
       "]"
     )),
@@ -439,12 +456,28 @@ export default grammar({
     _call_argument: $ => seq(
       optional(seq(
         field("label", $.identifier),
-        ":"
+        ":",
+        repeat("\n")
       )),
       field("value", $._expression)
     ),
 
+    // Owns leading and trailing newlines to remove a parsing conflict
     _call_argument_list: $ => seq(
+      repeat("\n"),
+      alias($._call_argument, $.argument),
+      repeat(seq(
+        repeat("\n"),
+        ",",
+        repeat("\n"),
+        alias($._call_argument, $.argument)
+      )),
+      repeat("\n")
+    ),
+
+    // Same as `_call_argument_list`, but without trailing newlines
+    // (rejected by Monocurl's own parser)
+    _operator_call_argument_list: $ => seq(
       repeat("\n"),
       alias($._call_argument, $.argument),
       repeat(seq(
@@ -455,20 +488,36 @@ export default grammar({
       ))
     ),
 
-    call: $ => prec.left(PREC.POSTFIX, seq(
-      optional($.native_marker),
-      field("function", $._postfix_expression),
-      "(",
-      field("arguments", optional(alias($._call_argument_list, $.argument_list))),
-      repeat("\n"),
-      ")"
-    )),
+    call: $ => choice(
+      prec.left(PREC.POSTFIX, seq(
+        field("function", $._postfix_expression),
+        "(",
+        // `choice` instead of `optional` to remove a parsing conflict
+        choice(
+          field("arguments", alias($._call_argument_list, $.argument_list)),
+          repeat("\n")
+        ),
+        ")"
+      )),
+      prec.left(PREC.POSTFIX + 1, seq(
+        $.native_marker,
+        field("function", $._postfix_expression),
+        "(",
+        // `choice` instead of `optional` to remove a parsing conflict
+        choice(
+          field("arguments", alias($._call_argument_list, $.argument_list)),
+          repeat("\n")
+        ),
+        ")"
+      ))
+    ),
 
     operator_call: $ => prec.right(PREC.POSTFIX, seq(
       field("operator", $.identifier),
       "{",
-      repeat("\n"),
-      field("arguments", optional(alias($._call_argument_list, $.argument_list))),
+      optional(field("arguments",
+        alias($._operator_call_argument_list, $.argument_list)
+      )),
       // NOTE: Monocurl's parser doesn't accept a newline here
       "}",
       repeat("\n"),
@@ -506,7 +555,7 @@ export default grammar({
       $._expression,
       repeat("\n"),
       ")"
-    ), 
+    ),
 
     _primary_expression: $ => choice(
       $.identifier,
@@ -561,16 +610,16 @@ export default grammar({
     _loop_bound_if_statement: $ => if_statement_rule($, $._loop_bound_if_statement, $._loop_bound_statement_group),
     _block_loop_bound_if_statement: $ => if_statement_rule($, $._block_loop_bound_if_statement, $._block_loop_bound_statement_group),
     _anim_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_bound_statement_group),
-    _anim_loop_bound_if_statement: $ => if_statement_rule($, $._anim_bound_if_statement, $._anim_loop_bound_statement_group),
-    
+    _anim_loop_bound_if_statement: $ => if_statement_rule($, $._anim_loop_bound_if_statement, $._anim_loop_bound_statement_group),
+
     for_statement: $ => for_statement_rule($, $._loop_bound_statement_group),
     _block_bound_for_statement: $ => for_statement_rule($, $._block_loop_bound_statement_group),
     _anim_bound_for_statement: $ => for_statement_rule($, $._anim_loop_bound_statement_group),
-    
+
     while_statement: $ => while_statement_rule($, $._loop_bound_statement_group),
     _block_bound_while_statement: $ => while_statement_rule($, $._block_loop_bound_statement_group),
     _anim_bound_while_statement: $ => while_statement_rule($, $._anim_loop_bound_statement_group),
-          
+
     print_statement: $ => seq(
       "print",
       field("value", $._expression)
@@ -585,12 +634,14 @@ export default grammar({
     // Only valid inside a lambda or a block
     return_statement: $ => seq(
       "return",
+      repeat("\n"),
       field("value", $._expression)
     ),
 
     // Only valid inside a lambda or a block
     dot_statement: $ => seq(
       ".",
+      repeat("\n"),
       field("value", $._expression)
     ),
 
@@ -625,7 +676,7 @@ export default grammar({
       alias($._block_bound_if_statement, $.if_statement),
       alias($._block_bound_for_statement, $.for_statement),
       alias($._block_bound_while_statement, $.while_statement),
-      
+
       $.return_statement,
       $.dot_statement,
 
@@ -647,7 +698,7 @@ export default grammar({
       alias($._block_loop_bound_if_statement, $.if_statement),
       alias($._block_bound_for_statement, $.for_statement),
       alias($._block_bound_while_statement, $.while_statement),
-      
+
       $.return_statement,
       $.dot_statement,
 
@@ -683,6 +734,9 @@ export default grammar({
 
       $.play_statement,
 
+      $.break_statement,
+      $.continue_statement,
+
       $._invariant_statement
     ),
 
@@ -708,14 +762,15 @@ export default grammar({
 
     slide_section: $ => seq(
       "slide",
-      field("name", $.string_literal),
+      optional(field("name", $.string_literal)),
       "\n",
       field("body", optional(
         alias(
           $._toplevel_anim_bound_statement_group,
           $.statement_group
         )
-      ))
+      )),
+      $._slide_end
     ),
   }
 });
