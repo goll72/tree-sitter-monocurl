@@ -51,7 +51,7 @@ else_after_blank_lines_and_comments
 if (a) { b }
 
 # note
-/* more */
+## more
 else { c }
 
 ----------------------------------------

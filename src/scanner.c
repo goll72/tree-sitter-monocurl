@@ -160,8 +160,7 @@ static bool is_ident_char(int32_t c) {
 /*
  * Skips whitespace, newlines and comments without ever being part of the
  * emitted token (the caller must have called `mark_end` already).
- * Returns the first significant code point, which is NOT consumed, except
- * that a lone '/' (division) is consumed and returned.
+ * Returns the first significant code point, which is NOT consumed.
  */
 static int32_t skip_trivia(TSLexer *lexer) {
     while (true) {
@@ -172,22 +171,6 @@ static int32_t skip_trivia(TSLexer *lexer) {
         } else if (c == '#') {
             while (!lexer->eof(lexer) && lexer->lookahead != '\n')
                 lexer->advance(lexer, false);
-        } else if (c == '/') {
-            lexer->advance(lexer, false);
-            if (lexer->lookahead != '*')
-                return '/';
-            lexer->advance(lexer, false);
-            while (!lexer->eof(lexer)) {
-                if (lexer->lookahead == '*') {
-                    lexer->advance(lexer, false);
-                    if (lexer->lookahead == '/') {
-                        lexer->advance(lexer, false);
-                        break;
-                    }
-                } else {
-                    lexer->advance(lexer, false);
-                }
-            }
         } else {
             return c;
         }

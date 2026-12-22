@@ -113,8 +113,8 @@ const while_statement_rule = ($, body) => seq(
 export default grammar({
   name: "monocurl",
 
-  // Lua-like multiline strings but with at least one equal sign to remove ambiguity
   externals: $ => [
+    // Lua-like multiline strings but with at least one equal sign to remove ambiguity
     $._multiline_string_start,
     $._multiline_string_content,
     $._multiline_string_end,
@@ -153,12 +153,7 @@ export default grammar({
       ))
     ),
 
-    comment: _ => token(
-      choice(
-        seq("#", /[^\n]*/),
-        seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")
-      )
-    ),
+    comment: _ => token(seq("#", /[^\n]*/)),
 
     import_statement: $ => seq(
       "import",
