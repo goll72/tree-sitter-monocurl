@@ -1215,6 +1215,13 @@
             }
           },
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "STRING",
+              "value": "\n"
+            }
+          },
+          {
             "type": "FIELD",
             "name": "right",
             "content": {
@@ -1484,6 +1491,13 @@
             }
           },
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "STRING",
+              "value": "\n"
+            }
+          },
+          {
             "type": "FIELD",
             "name": "right",
             "content": {
@@ -1528,6 +1542,13 @@
             }
           },
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "STRING",
+              "value": "\n"
+            }
+          },
+          {
             "type": "FIELD",
             "name": "argument",
             "content": {
@@ -1563,6 +1584,13 @@
               },
               "named": true,
               "value": "arithmetic_op"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "STRING",
+              "value": "\n"
             }
           },
           {
@@ -1737,13 +1765,6 @@
           "content": {
             "type": "SEQ",
             "members": [
-              {
-                "type": "REPEAT",
-                "content": {
-                  "type": "STRING",
-                  "value": "\n"
-                }
-              },
               {
                 "type": "STRING",
                 "value": ","

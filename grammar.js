@@ -161,7 +161,7 @@ export default grammar({
       // rule directly so that reserved words are allowed
       field("module", seq(
         // `prec(1, ...)` is used to prevent tree-sitter from merging
-        // `token(IDENT)` and `$.identifier` to the same token
+        // `token(IDENT)` and `$.identifier` to the same token/rule
         alias(token(prec(1, IDENT)), $.identifier),
         repeat(seq(
           token.immediate("."),
@@ -381,6 +381,7 @@ export default grammar({
     _append_binary: $ => prec.left(PREC.APPEND, seq(
       field("left", $._expression),
       field("operator", alias("..", $.append_op)),
+      repeat("\n"),
       field("right", $._expression)
     )),
 
@@ -421,6 +422,7 @@ export default grammar({
     _multiplicative_binary: $ => prec.left(PREC.MULTIPLICATIVE, seq(
       field("left", $._expression),
       field("operator", alias(choice("*", "/", "//"), $.arithmetic_op)),
+      repeat("\n"),
       field("right", $._expression)
     )),
 
@@ -429,12 +431,14 @@ export default grammar({
         alias("-", $.arithmetic_op),
         alias("not", $.logical_op)
       )),
+      repeat("\n"),
       field("argument", $._expression)
     )),
 
     _power_binary: $ => prec.right(PREC.POWER, seq(
       field("left", $._postfix_expression),
       field("operator", alias("^", $.arithmetic_op)),
+      repeat("\n"),
       field("right", $._expression)
     )),
 
@@ -476,7 +480,6 @@ export default grammar({
       repeat("\n"),
       alias($._call_argument, $.argument),
       repeat(seq(
-        repeat("\n"),
         ",",
         repeat("\n"),
         alias($._call_argument, $.argument)
